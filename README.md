@@ -1,11 +1,13 @@
 ﻿# <img src="custom_components/oraclecloud/brand/logo.png" height="50"> Oracle Cloud Infrastructure (OCI) for Home Assistant
 
+<!-- ha-marketplace:exclude-start -->
 [![GitHub Release](https://img.shields.io/github/release/FaserF/ha-oraclecloud.svg?style=flat-square)](https://github.com/FaserF/ha-oraclecloud/releases)
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-oraclecloud/latest/oraclecloud.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-oraclecloud/releases)
 [![License](https://img.shields.io/github/license/FaserF/ha-oraclecloud.svg?style=flat-square)](LICENSE)
-[![Home Assistant Marketplace](https://img.shields.io/badge/Home_Assistant-Marketplace-41BDF5.svg?style=flat-square&logo=homeassistant&logoColor=white)](https://www.home-assistant.io)
+[![Home Assistant Marketplace (fka HACS)](https://img.shields.io/badge/Home_Assistant-Marketplace-41BDF5.svg?style=flat-square&logo=homeassistant&logoColor=white)](https://www.home-assistant.io)
 [![CI Orchestrator](https://github.com/FaserF/ha-oraclecloud/actions/workflows/ci-orchestrator.yml/badge.svg)](https://github.com/FaserF/ha-oraclecloud/actions/workflows/ci-orchestrator.yml)
 [![Renovate](https://img.shields.io/badge/renovate-enabled-brightgreen.svg?style=flat-square)](https://renovatebot.com)
+<!-- ha-marketplace:exclude-end -->
 
 Monitor and manage your Oracle Cloud Infrastructure (OCI) Free Tier virtual machines directly from Home Assistant. Track resource usage, monitor instance health, and control your cloud servers with ease.
 
@@ -69,9 +71,10 @@ No manual script-polling or complex setup is required — everything is handled 
 | **Home Assistant Connect ZBT-1 (Zigbee / Thread)** | Local Zigbee2MQTT, ZHA & Matter-over-Thread wireless mesh | [Official Device Page →](https://fabiseitz.de/go/ha-zigbee) |
 
 
+<!-- ha-marketplace:exclude-start -->
 ## 📦 Installation
 
-### Home Assistant Marketplace (Recommended)
+### Home Assistant Marketplace (fka HACS) (Recommended)
 
 [![Open your Home Assistant instance and open the repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=FaserF&repository=ha-oraclecloud&category=integration)
 
@@ -86,6 +89,7 @@ No manual script-polling or complex setup is required — everything is handled 
 
 1. Copy the `custom_components/oraclecloud` folder to your Home Assistant `custom_components` directory.
 2. Restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
 ## ⚙️ Configuration
 

@@ -1,6 +1,10 @@
 {
   "domain": "oraclecloud",
   "name": "Oracle Cloud Infrastructure",
+  "categories": [
+    "computers_network.cloud_developer_tools",
+    "computers_network.nas_servers"
+  ],
   "codeowners": [
     "@FaserF"
   ],
@@ -12,9 +16,9 @@
   "loggers": [
     "oraclecloud"
   ],
+  "quality_scale": "platinum",
   "requirements": [
     "oci==2.193.0"
   ],
-  "version": "1.1.5-dev0",
-  "quality_scale": "platinum"
+  "version": "1.1.5-dev0"
 }
