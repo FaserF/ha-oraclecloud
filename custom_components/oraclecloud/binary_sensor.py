@@ -8,7 +8,7 @@ from homeassistant.components.binary_sensor import (
     BinarySensorEntityDescription,
 )
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.device_registry import DeviceEntryType
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -33,21 +33,38 @@ async def async_setup_entry(
 ) -> None:
     """Set up OCI binary sensors based on a config entry."""
     coordinator: OCIUpdateCoordinator = hass.data[DOMAIN][entry.entry_id]
+    added_keys: set[str] = set()
 
-    entities: list[BinarySensorEntity] = []
+    @callback
+    def _async_discover_entities() -> None:
+        if not coordinator.data:
+            return
+        entities: list[BinarySensorEntity] = []
 
-    # Instance Binary Sensors
-    instances_data = coordinator.data.get("instances", {})
-    for instance_id in instances_data:
-        for description in BINARY_SENSORS:
-            entities.append(OCIBinarySensor(coordinator, instance_id, description))
+        instances_data = coordinator.data.get("instances", {})
+        for instance_id in instances_data:
+            for description in BINARY_SENSORS:
+                uid = f"{instance_id}_{description.key}"
+                if uid not in added_keys:
+                    added_keys.add(uid)
+                    entities.append(
+                        OCIBinarySensor(coordinator, instance_id, description)
+                    )
 
-    # Account Binary Sensors
-    account_data = coordinator.data.get("account", {})
-    if account_data and "budget" in account_data:
-        entities.append(OCIBudgetAlertBinarySensor(coordinator))
+        account_data = coordinator.data.get("account", {})
+        if (
+            account_data
+            and "budget" in account_data
+            and "budget_alert" not in added_keys
+        ):
+            added_keys.add("budget_alert")
+            entities.append(OCIBudgetAlertBinarySensor(coordinator))
 
-    async_add_entities(entities)
+        if entities:
+            async_add_entities(entities)
+
+    entry.async_on_unload(coordinator.async_add_listener(_async_discover_entities))
+    _async_discover_entities()
 
 
 class OCIBinarySensor(CoordinatorEntity[OCIUpdateCoordinator], BinarySensorEntity):

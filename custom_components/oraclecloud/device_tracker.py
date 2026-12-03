@@ -6,7 +6,7 @@ from typing import Any
 
 from homeassistant.components.device_tracker import SourceType, TrackerEntity
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
@@ -22,15 +22,25 @@ async def async_setup_entry(
 ) -> None:
     """Set up OCI device trackers based on a config entry."""
     coordinator: OCIUpdateCoordinator = hass.data[DOMAIN][entry.entry_id]
+    added_ids: set[str] = set()
 
-    entities: list[OCIDeviceTracker] = []
+    @callback
+    def _async_discover_entities() -> None:
+        if not coordinator.data:
+            return
+        entities: list[OCIDeviceTracker] = []
 
-    # Instance Trackers
-    instances_data = coordinator.data.get("instances", {})
-    for instance_id in instances_data:
-        entities.append(OCIDeviceTracker(coordinator, instance_id))
+        instances_data = coordinator.data.get("instances", {})
+        for instance_id in instances_data:
+            if instance_id not in added_ids:
+                added_ids.add(instance_id)
+                entities.append(OCIDeviceTracker(coordinator, instance_id))
 
-    async_add_entities(entities)
+        if entities:
+            async_add_entities(entities)
+
+    entry.async_on_unload(coordinator.async_add_listener(_async_discover_entities))
+    _async_discover_entities()
 
 
 class OCIDeviceTracker(CoordinatorEntity[OCIUpdateCoordinator], TrackerEntity):
