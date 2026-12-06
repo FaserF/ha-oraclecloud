@@ -1,4 +1,4 @@
-﻿# <img src="custom_components/oraclecloud/brand/logo.png" height="50"> Oracle Cloud Infrastructure (OCI) for Home Assistant
+﻿# <img alt="Logo" src="custom_components/oraclecloud/brand/logo.png" height="50"> Oracle Cloud Infrastructure (OCI) for Home Assistant
 
 <!-- ha-marketplace:exclude-start -->
 [![GitHub Release](https://img.shields.io/github/release/FaserF/ha-oraclecloud.svg?style=flat-square)](https://github.com/FaserF/ha-oraclecloud/releases)
@@ -20,6 +20,7 @@ Monitor and manage your Oracle Cloud Infrastructure (OCI) Free Tier virtual mach
 | [💖 Support](#️-support-this-project) | [📄 License](#-license) | | |
 
 ### Why use this integration?
+
 Oracle Cloud's Always Free tier is highly popular for hosting OpenClaw or HA companion services (like VPNs, databases, or game servers). This integration provides **native monitoring** via the OCI SDK, allowing you to track CPU/Memory/Network usage and control your instances (Start/Stop/Reboot) directly from your Home Assistant dashboard.
 
 No manual script-polling or complex setup is required — everything is handled via a modern, auto-discovering Config Flow.
@@ -70,14 +71,12 @@ No manual script-polling or complex setup is required — everything is handled 
 | **Home Assistant Green & Official Hardware** | Recommended hardware foundation for local Home Assistant integrations | [Official Device Page →](https://fabiseitz.de/go/ha-hardware) |
 | **Home Assistant Connect ZBT-1 (Zigbee / Thread)** | Local Zigbee2MQTT, ZHA & Matter-over-Thread wireless mesh | [Official Device Page →](https://fabiseitz.de/go/ha-zigbee) |
 
-
 <!-- ha-marketplace:exclude-start -->
 ## 📦 Installation
 
 ### Home Assistant Marketplace (fka HACS) (Recommended)
 
 [![Open your Home Assistant instance and open the repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=FaserF&repository=ha-oraclecloud&category=integration)
-
 
 1. Open Marketplace in Home Assistant.
 2. Click the three dots -> **Custom repositories**.
@@ -94,6 +93,7 @@ No manual script-polling or complex setup is required — everything is handled 
 ## ⚙️ Configuration
 
 ### 1. OCI API Key Setup (Required)
+
 The integration requires an API Key to communicate with Oracle Cloud.
 
 1. Log in to your [Oracle Cloud Console](https://cloud.oracle.com/).
@@ -113,7 +113,6 @@ The integration requires an API Key to communicate with Oracle Cloud.
 
 [![Add to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=oraclecloud)
 
-
 1. Go to **Settings > Devices & Services**.
 2. Click **Add Integration** and search for **Oracle Cloud Infrastructure**.
 3. Fill in the fields using the values from Step 1.
@@ -126,11 +125,13 @@ The integration requires an API Key to communicate with Oracle Cloud.
 The integration provides a wide range of entities to monitor your cloud resources. Most advanced metrics are **disabled by default** to keep your dashboard clean. You can enable them in the entity settings.
 
 ### Compute Instances
+
 - **Sensors**: CPU Utilization, Memory Utilization (GB/%), Disk Utilization, Network I/O (Bytes/Drops/Errors), Public/Private IP, Instance State, Fault/Availability Domain, Region, Shape, Time Created.
 - **Buttons**: Start, Stop, Reboot (Soft Reset).
 - **Device Tracker**: A native tracker showing `home`/`not_home` with hardware specs (OCPUs, Memory, OS) as attributes.
 
 ### Account & Storage (Tenancy-wide)
+
 - **Budgets**: Actual Spend, Forecasted Spend.
 - **Resource Usage**: ARM OCPU and Memory consumption (Always Free tracking).
 - **Announcements**: Total count of active maintenance and security notices.
@@ -154,6 +155,7 @@ action:
       title: "🌐 OCI Instance IP Changed"
       message: "New Public IP: {{ trigger.to_state.state }}"
 ```
+
 </details>
 
 <details>
@@ -172,6 +174,7 @@ action:
     target:
       entity_id: button.my_vm_reboot_instance
 ```
+
 </details>
 
 <details>
@@ -189,6 +192,7 @@ action:
       title: "⚠️ OCI Instance Stopped"
       message: "Your VM was stopped! Current state: {{ trigger.to_state.state }}"
 ```
+
 </details>
 
 <details>
@@ -204,6 +208,7 @@ action:
     target:
       entity_id: button.my_vm_stop_instance
 ```
+
 </details>
 
 <details>
@@ -221,6 +226,7 @@ action:
       title: "💸 OCI Budget Warning"
       message: "The OCI spend limit has been exceeded! Actual spend: {{ states('sensor.budget_actual_spend') }}$"
 ```
+
 </details>
 
 <details>
@@ -239,6 +245,7 @@ action:
       title: "🛠️ OCI Maintenance Alert"
       message: "A new OCI announcement has been posted. Please check the OCI Console."
 ```
+
 </details>
 
 <details>
@@ -256,22 +263,27 @@ action:
       title: "⚠️ OCI Storage Warning"
       message: "Bucket 'my-backups' has exceeded 100 GB!"
 ```
+
 </details>
 
 ## ❓ Troubleshooting & FAQ
 
 ### "Failed to connect to Oracle Cloud API"
+
 - Double-check your **User OCID** and **Tenancy OCID**.
 - Ensure the **Fingerprint** matches the one generated in the OCI console.
 - Ensure the **Private Key** includes the `-----BEGIN RSA PRIVATE KEY-----` and `-----END RSA PRIVATE KEY-----` lines.
 
 ### Only some VMs are found
+
 - By default, the integration searches the root compartment. If your VMs are in a sub-compartment, provide that **Compartment OCID** in the integration configuration.
 
 ### Metrics are showing `Unavailable` or `Unknown`
+
 The OCI Monitoring API relies on several factors. If sensors show as "Unknown" or "Unavailable", check the following:
 
 #### 🖥️ Compute Instance Sensors (CPU, RAM, Network, Disk)
+
 - **Agent Dependency**: These metrics require the **Oracle Cloud Agent** to be installed and running on the VM.
 - **Plugin Status**: In the OCI Console, go to **Instance Details > Resources > Compute Agent**. Ensure the **Compute Instance Monitoring** plugin is enabled and status is `Running`.
 - **Latency**: OCI Monitoring data has a 2-5 minute propagation delay. The integration uses a sliding window to ensure data is available.
@@ -280,13 +292,16 @@ The OCI Monitoring API relies on several factors. If sensors show as "Unknown" o
 - **Plural Naming**: Newer versions (2.2.0+) of the OCI agent use plural metric names (e.g., `NetworksBytesIn`). This integration automatically handles both singular and plural names.
 
 #### 💰 Account & Budget Sensors
+
 - **Scope**: Budgets and Announcements are tenancy-wide. Ensure your API user has `inspect` permissions at the **Root** compartment (Tenancy) level.
 - **ARM Usage**: Used OCPU/Memory sensors now sum consumption across all **Availability Domains**.
 
 #### 📦 Storage Sensors (Volumes, Buckets)
+
 - **Compartment Scope**: By default, the integration searches the compartment you provided (or the Root). If your storage resources are in a different compartment, they will not appear unless you configure a specific Compartment OCID.
 
 ### 🛡️ Dependency
+
 The integration uses the official Oracle Cloud Infrastructure Python SDK from PyPI:
 
 ```json
@@ -304,4 +319,5 @@ pytest tests/
 ```
 
 ## 📄 License
+
 MIT License. See [LICENSE](LICENSE) for details.
