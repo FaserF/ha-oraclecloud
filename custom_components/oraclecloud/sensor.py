@@ -12,7 +12,7 @@ from homeassistant.components.sensor import (
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import PERCENTAGE, UnitOfDataRate, UnitOfInformation
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.device_registry import DeviceEntryType
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -352,34 +352,53 @@ async def async_setup_entry(
 ) -> None:
     """Set up OCI sensors based on a config entry."""
     coordinator: OCIUpdateCoordinator = hass.data[DOMAIN][entry.entry_id]
+    added_keys: set[str] = set()
 
-    entities: list[SensorEntity] = []
+    @callback
+    def _async_discover_entities() -> None:
+        if not coordinator.data:
+            return
+        entities: list[SensorEntity] = []
 
-    # Instance Sensors
-    instances_data = coordinator.data.get("instances", {})
-    for instance_id in instances_data:
-        for description in SENSORS:
-            entities.append(OCISensor(coordinator, instance_id, description))
+        instances_data = coordinator.data.get("instances", {})
+        for instance_id in instances_data:
+            for description in SENSORS:
+                uid = f"{instance_id}_{description.key}"
+                if uid not in added_keys:
+                    added_keys.add(uid)
+                    entities.append(OCISensor(coordinator, instance_id, description))
 
-    # Account Sensors
-    account_data = coordinator.data.get("account", {})
-    if account_data:
-        for description in ACCOUNT_SENSORS:
-            entities.append(OCIAccountSensor(coordinator, description))
+        account_data = coordinator.data.get("account", {})
+        if account_data:
+            for description in ACCOUNT_SENSORS:
+                uid = f"account_{description.key}"
+                if uid not in added_keys:
+                    added_keys.add(uid)
+                    entities.append(OCIAccountSensor(coordinator, description))
 
-        # Volume Sensors
-        for volume in account_data.get("volumes", []):
-            for description in VOLUME_SENSORS:
-                entities.append(OCIVolumeSensor(coordinator, volume["id"], description))
+            for volume in account_data.get("volumes", []):
+                for description in VOLUME_SENSORS:
+                    uid = f"vol_{volume['id']}_{description.key}"
+                    if uid not in added_keys:
+                        added_keys.add(uid)
+                        entities.append(
+                            OCIVolumeSensor(coordinator, volume["id"], description)
+                        )
 
-        # Bucket Sensors
-        for bucket in account_data.get("buckets", []):
-            for description in BUCKET_SENSORS:
-                entities.append(
-                    OCIBucketSensor(coordinator, bucket["name"], description)
-                )
+            for bucket in account_data.get("buckets", []):
+                for description in BUCKET_SENSORS:
+                    uid = f"bucket_{bucket['name']}_{description.key}"
+                    if uid not in added_keys:
+                        added_keys.add(uid)
+                        entities.append(
+                            OCIBucketSensor(coordinator, bucket["name"], description)
+                        )
 
-    async_add_entities(entities)
+        if entities:
+            async_add_entities(entities)
+
+    entry.async_on_unload(coordinator.async_add_listener(_async_discover_entities))
+    _async_discover_entities()
 
 
 class OCISensor(CoordinatorEntity[OCIUpdateCoordinator], SensorEntity):

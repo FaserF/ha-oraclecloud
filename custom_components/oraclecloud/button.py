@@ -5,7 +5,7 @@ from __future__ import annotations
 import oci
 from homeassistant.components.button import ButtonEntity, ButtonEntityDescription
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
@@ -51,16 +51,27 @@ async def async_setup_entry(
 ) -> None:
     """Set up OCI buttons based on a config entry."""
     coordinator: OCIUpdateCoordinator = hass.data[DOMAIN][entry.entry_id]
+    added_keys: set[str] = set()
 
-    entities: list[OCIButton] = []
+    @callback
+    def _async_discover_entities() -> None:
+        if not coordinator.data:
+            return
+        entities: list[OCIButton] = []
 
-    # Instance Buttons
-    instances_data = coordinator.data.get("instances", {})
-    for instance_id in instances_data:
-        for description in BUTTONS:
-            entities.append(OCIButton(coordinator, instance_id, description))
+        instances_data = coordinator.data.get("instances", {})
+        for instance_id in instances_data:
+            for description in BUTTONS:
+                uid = f"{instance_id}_{description.key}"
+                if uid not in added_keys:
+                    added_keys.add(uid)
+                    entities.append(OCIButton(coordinator, instance_id, description))
 
-    async_add_entities(entities)
+        if entities:
+            async_add_entities(entities)
+
+    entry.async_on_unload(coordinator.async_add_listener(_async_discover_entities))
+    _async_discover_entities()
 
 
 class OCIButton(CoordinatorEntity[OCIUpdateCoordinator], ButtonEntity):

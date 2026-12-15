@@ -3,15 +3,12 @@
   "name": "Oracle Cloud Infrastructure",
   "categories": [
     "computers_network.cloud_developer_tools",
-    "computers_network.monitoring"
+    "computers_network.nas_servers"
   ],
   "codeowners": [
     "@FaserF"
   ],
   "config_flow": true,
-  "connectivity": [
-    "cloud"
-  ],
   "documentation": "https://github.com/FaserF/ha-oraclecloud",
   "integration_type": "hub",
   "iot_class": "cloud_polling",
@@ -21,7 +18,7 @@
   ],
   "quality_scale": "platinum",
   "requirements": [
-    "oci==2.191.0"
+    "oci==2.195.0"
   ],
   "version": "1.1.5-dev0"
 }
