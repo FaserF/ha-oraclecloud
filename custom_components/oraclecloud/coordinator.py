@@ -19,7 +19,10 @@ import oci.object_storage
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
-from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.helpers.update_coordinator import (
+    DataUpdateCoordinator,
+    UpdateFailedUnreachable,
+)
 
 from .const import (
     CONF_COMPARTMENT,
@@ -117,7 +120,7 @@ class OCIUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 raise ConfigEntryAuthFailed(
                     f"Authentication failed with OCI API (status {err.status}): {err.message}"
                 ) from err
-            raise UpdateFailed(f"Error communicating with OCI API: {err}") from err
+            raise UpdateFailedUnreachable(f"Error communicating with OCI API: {err}") from err
         except Exception as err:
             if isinstance(err, oci.exceptions.ServiceError) or (
                 hasattr(err, "status") and err.status in (401, 403)
@@ -125,7 +128,7 @@ class OCIUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 raise ConfigEntryAuthFailed(
                     f"Authentication failed with OCI API: {err}"
                 ) from err
-            raise UpdateFailed(f"Error communicating with OCI API: {err}") from err
+            raise UpdateFailedUnreachable(f"Error communicating with OCI API: {err}") from err
 
     def _fetch_all_oci_data(self) -> dict[str, Any]:
         """Fetch data for all instances in the compartment."""
