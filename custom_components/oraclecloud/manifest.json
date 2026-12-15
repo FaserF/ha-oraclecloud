@@ -9,6 +9,9 @@
     "@FaserF"
   ],
   "config_flow": true,
+  "connectivity": [
+    "cloud"
+  ],
   "documentation": "https://github.com/FaserF/ha-oraclecloud",
   "integration_type": "hub",
   "iot_class": "cloud_polling",
