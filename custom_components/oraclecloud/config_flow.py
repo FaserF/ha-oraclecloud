@@ -14,13 +14,12 @@ if TYPE_CHECKING:
 
 from homeassistant.config_entries import (
     ConfigEntry,
-    ConfigFlow,
     ConfigFlowResult,
-    OptionsFlow,
 )
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
 
+from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
 from .const import (
     CONF_COMPARTMENT,
     CONF_FINGERPRINT,
@@ -89,7 +88,7 @@ async def validate_input(hass: HomeAssistant, data: dict[str, Any]) -> dict[str,
     return {"title": title}
 
 
-class OracleCloudConfigFlow(ConfigFlow, domain=DOMAIN):
+class OracleCloudConfigFlow(BaseConfigFlow, domain=DOMAIN):
     """Handle a config flow for Oracle Cloud Infrastructure."""
 
     VERSION = 1
@@ -106,7 +105,7 @@ class OracleCloudConfigFlow(ConfigFlow, domain=DOMAIN):
                 await self.async_set_unique_id(user_input[CONF_TENANCY])
                 self._abort_if_unique_id_configured()
 
-                return self.async_create_entry(
+                return await self.async_finish_with_privacy(
                     title=info["title"],
                     data=user_input,
                 )
@@ -237,7 +236,7 @@ class OracleCloudConfigFlow(ConfigFlow, domain=DOMAIN):
         return OracleCloudOptionsFlowHandler(config_entry)
 
 
-class OracleCloudOptionsFlowHandler(OptionsFlow):
+class OracleCloudOptionsFlowHandler(BaseOptionsFlow):
     """Handle OCI options."""
 
     def __init__(self, config_entry: ConfigEntry) -> None:
