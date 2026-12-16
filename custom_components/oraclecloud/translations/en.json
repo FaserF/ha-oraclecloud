@@ -53,6 +53,9 @@
       "already_configured": "Device is already configured",
       "reconfigure_successful": "Re-configuration was successful",
       "reauth_successful": "Re-authentication was successful"
+    },
+    "progress": {
+      "connecting": "Connecting and validating configuration..."
     }
   },
   "options": {

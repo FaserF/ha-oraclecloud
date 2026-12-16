@@ -53,6 +53,9 @@
       "already_configured": "Gerät ist bereits konfiguriert",
       "reconfigure_successful": "Neukonfiguration war erfolgreich",
       "reauth_successful": "Re-Authentifizierung war erfolgreich"
+    },
+    "progress": {
+      "connecting": "Verbindung wird hergestellt und Konfiguration wird geprüft..."
     }
   },
   "options": {
