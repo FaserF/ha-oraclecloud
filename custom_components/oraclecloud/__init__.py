@@ -9,6 +9,7 @@ from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 
 from .const import DOMAIN
+from .frontend import async_setup_frontend
 
 PLATFORMS: list[Platform] = [
     Platform.SENSOR,
@@ -48,6 +49,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     except Exception:
         pass
 
+    show_sidebar = bool(entry.options.get('show_in_sidebar', False))
+    entry.async_on_unload(await async_setup_frontend(hass, show_in_sidebar=show_sidebar))
     return True
 
 

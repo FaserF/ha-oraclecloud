@@ -40,3 +40,5 @@ dist/
 out.txt
 
 *.pyc
+node_modules/
+frontend/node_modules/
