@@ -71,22 +71,6 @@ Monitor and manage your Oracle Cloud Infrastructure (OCI) Free Tier virtual mach
 | **Home Assistant Connect ZBT-1 (Zigbee / Thread)** | Local Zigbee2MQTT, ZHA & Matter-over-Thread wireless mesh | [Official Device Page →](https://fabiseitz.de/go/ha-zigbee) |
 
 <!-- ha-marketplace:exclude-start -->
-## 📦 Installation
-
-### Home Assistant Marketplace (fka HACS) (Recommended)
-
-1. Open Marketplace in Home Assistant.
-2. Click the three dots -> **Custom repositories**.
-3. Add `FaserF/ha-oraclecloud` with category **Integration**.
-4. Search for **Oracle Cloud Infrastructure**.
-5. Install and restart Home Assistant.
-
-### Manual Installation
-
-1. Copy the `custom_components/oraclecloud` folder to your Home Assistant `custom_components` directory.
-2. Restart Home Assistant.
-<!-- ha-marketplace:exclude-end -->
-
 ## ⚙️ Configuration
 
 ### 1. OCI API Key Setup (Required)
