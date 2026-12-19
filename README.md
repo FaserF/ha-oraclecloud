@@ -41,20 +41,6 @@ Homeassistant Integration to interact with Oracle Cloud and manage VMs
 
 Monitor and manage your Oracle Cloud Infrastructure (OCI) Free Tier virtual machines directly from Home Assistant. Track resource usage, monitor instance health, and control your cloud servers with ease.
 
-## 🧭 Quick Links
-
-| | | | |
-| :--- | :--- | :--- | :--- |
-| [✨ Features](#-features) | [📦 Installation](#-installation) | [⚙️ Configuration](#️-configuration) | [🛡️ Security](SECURITY.md) |
-| [🧱 Entities](#-entities) | [📖 Automations](#-automation-examples) | [❓ FAQ](#-troubleshooting--faq) | [🧑‍💻 Development](#-development) |
-| [💖 Support](#️-support-this-project) | [📄 License](#-license) | | |
-
-### Why use this integration?
-
-Oracle Cloud's Always Free tier is highly popular for hosting OpenClaw or HA companion services (like VPNs, databases, or game servers). This integration provides **native monitoring** via the OCI SDK, allowing you to track CPU/Memory/Network usage and control your instances (Start/Stop/Reboot) directly from your Home Assistant dashboard.
-
-No manual script-polling or complex setup is required — everything is handled via a modern, auto-discovering Config Flow.
-
 ## ✨ Features
 
 - **Resource Monitoring**:
@@ -77,22 +63,6 @@ No manual script-polling or complex setup is required — everything is handled 
   - **Full Localization**: English and German translations included.
   - **Modern UI**: High-quality icons and branding for a premium dashboard look.
 
-## ❤️ Support This Project
-
-> I maintain this integration in my **free time alongside my regular job** — bug hunting, new features, and keeping up with OCI updates. Every donation helps me stay independent and dedicate more time to open-source work.
->
-> **This project is and will always remain 100% free.**
->
-> Donations are completely voluntary — but the more support I receive, the more time I can realistically invest into these projects. 💪
-
-<div align="center">
-
-[![GitHub Sponsors](https://img.shields.io/badge/Sponsor%20on-GitHub-%23EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/FaserF)&nbsp;&nbsp;
-
-</div>
-
----
-
 ## 🔌 Recommended Hardware & Ecosystem Links
 
 | Device / Service | Integration Use Case | Link |
@@ -104,7 +74,6 @@ No manual script-polling or complex setup is required — everything is handled 
 ## 📦 Installation
 
 ### Home Assistant Marketplace (fka HACS) (Recommended)
-
 
 1. Open Marketplace in Home Assistant.
 2. Click the three dots -> **Custom repositories**.
@@ -138,7 +107,6 @@ The integration requires an API Key to communicate with Oracle Cloud.
    - `region` (e.g., `eu-frankfurt-1`)
 
 ### 2. Home Assistant Integration Setup
-
 
 1. Go to **Settings > Devices & Services**.
 2. Click **Add Integration** and search for **Oracle Cloud Infrastructure**.
@@ -344,10 +312,6 @@ pip install -r requirements_test.txt
 # Run tests
 pytest tests/
 ```
-
-## 📄 License
-
-MIT License. See [LICENSE](LICENSE) for details.
 <!-- readme:custom-end -->
 
 <!-- readme:install-start -->
