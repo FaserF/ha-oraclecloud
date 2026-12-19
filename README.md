@@ -1,12 +1,42 @@
-﻿# <img alt="Logo" src="custom_components/oraclecloud/brand/logo.png" height="50"> Oracle Cloud Infrastructure (OCI) for Home Assistant
+<!-- readme:header-start -->
+<!-- ha-marketplace:exclude-start -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=03a9f4&height=200&section=header&text=Oracle%20Cloud%20Infrastructure&fontSize=44&fontColor=ffffff&fontAlignY=40&desc=Homeassistant%20Integration%20to%20interact%20with%20Oracle%20Cloud%20and%20manage%20VMs&descAlignY=68&descSize=18" alt="Oracle Cloud Infrastructure Banner" width="100%">
+</p>
+<!-- ha-marketplace:exclude-end -->
+
+# Oracle Cloud Infrastructure
 
 <!-- ha-marketplace:exclude-start -->
-[![GitHub Release](https://img.shields.io/github/release/FaserF/ha-oraclecloud.svg?style=flat-square)](https://github.com/FaserF/ha-oraclecloud/releases)
+[![CI](https://github.com/FaserF/ha-oraclecloud/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/ha-oraclecloud/actions/workflows/ci.yml)
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-oraclecloud/latest/oraclecloud.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-oraclecloud/releases)
+[![GitHub Release](https://img.shields.io/github/v/release/FaserF/ha-oraclecloud?style=flat-square)](https://github.com/FaserF/ha-oraclecloud/releases)
 [![License](https://img.shields.io/github/license/FaserF/ha-oraclecloud.svg?style=flat-square)](LICENSE)
-[![Home Assistant Marketplace (fka HACS)](https://img.shields.io/badge/Home_Assistant-Marketplace-41BDF5.svg?style=flat-square&logo=homeassistant&logoColor=white)](https://www.home-assistant.io)
-[![CI Orchestrator](https://github.com/FaserF/ha-oraclecloud/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/ha-oraclecloud/actions/workflows/ci.yml)
-[![Renovate](https://img.shields.io/badge/renovate-enabled-brightgreen.svg?style=flat-square)](https://renovatebot.com)
+[![Home Assistant Marketplace (fka HACS)](https://img.shields.io/badge/HA-Marketplace-blue.svg?style=flat-square)](https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-oraclecloud&category=integration)
+[![Add to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=oraclecloud)
+[![Documentation](https://img.shields.io/badge/docs-Astro_Starlight-blue.svg?style=flat-square)](https://faserf.github.io/ha-oraclecloud/)
+<!-- ha-marketplace:exclude-end -->
+
+Homeassistant Integration to interact with Oracle Cloud and manage VMs
+
+## 🧭 Quick Links
+
+| | | | |
+| :--- | :--- | :--- | :--- |
+| [📖 Docs](https://faserf.github.io/ha-oraclecloud/) | [✨ Features](#-features) | [📦 Installation](#-installation) | [🐛 Issues](https://github.com/FaserF/ha-oraclecloud/issues) |
+| [🏠 All HA Projects](https://fabiseitz.de/ha) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
+<!-- readme:header-end -->
+
+<!-- readme:docs-start -->
+## 📖 Documentation & Guides
+
+> Browse the interactive documentation UI at **[https://faserf.github.io/ha-oraclecloud/](https://faserf.github.io/ha-oraclecloud/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
+
+[🛡️ Security](https://faserf.github.io/ha-oraclecloud/security/)
+<!-- readme:docs-end -->
+
+<!-- readme:custom-start -->
+[![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-oraclecloud/latest/oraclecloud.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-oraclecloud/releases)
 <!-- ha-marketplace:exclude-end -->
 
 Monitor and manage your Oracle Cloud Infrastructure (OCI) Free Tier virtual machines directly from Home Assistant. Track resource usage, monitor instance health, and control your cloud servers with ease.
@@ -58,7 +88,6 @@ No manual script-polling or complex setup is required — everything is handled 
 <div align="center">
 
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor%20on-GitHub-%23EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/FaserF)&nbsp;&nbsp;
-[![PayPal](https://img.shields.io/badge/Donate%20via-PayPal-%2300457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/FaserF)
 
 </div>
 
@@ -76,7 +105,6 @@ No manual script-polling or complex setup is required — everything is handled 
 
 ### Home Assistant Marketplace (fka HACS) (Recommended)
 
-[![Open your Home Assistant instance and open the repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=FaserF&repository=ha-oraclecloud&category=integration)
 
 1. Open Marketplace in Home Assistant.
 2. Click the three dots -> **Custom repositories**.
@@ -111,7 +139,6 @@ The integration requires an API Key to communicate with Oracle Cloud.
 
 ### 2. Home Assistant Integration Setup
 
-[![Add to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=oraclecloud)
 
 1. Go to **Settings > Devices & Services**.
 2. Click **Add Integration** and search for **Oracle Cloud Infrastructure**.
@@ -321,3 +348,53 @@ pytest tests/
 ## 📄 License
 
 MIT License. See [LICENSE](LICENSE) for details.
+<!-- readme:custom-end -->
+
+<!-- readme:install-start -->
+<!-- ha-marketplace:exclude-start -->
+## 📦 Installation
+
+### Home Assistant Marketplace (fka HACS) (Recommended)
+
+1. Open **Home Assistant Marketplace** (or **HACS**) in Home Assistant.
+2. Search for **ha-oraclecloud** (or add `https://github.com/FaserF/ha-oraclecloud` as a custom repository).
+3. Download the integration and restart Home Assistant.
+4. Add the integration via **Settings → Devices & Services → Add Integration** (`oraclecloud`).
+
+> 💡 **Browse all FaserF Home Assistant integrations & add-ons:** [https://fabiseitz.de/ha](https://fabiseitz.de/ha)
+
+<!-- ha-marketplace:exclude-end -->
+<!-- readme:install-end -->
+
+<!-- readme:support-start -->
+## ❤️ Support This Project
+
+> I maintain this project in my **free time** — bug hunting, new features, and testing on real hardware. Every donation helps keep open-source projects independent and 100% free.
+
+<div align="center">
+
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor%20on-GitHub-%23EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/FaserF)&nbsp;&nbsp;
+[![PayPal](https://img.shields.io/badge/Donate%20via-PayPal-%2300457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/FaserF)
+
+</div>
+
+More sponsorship options: [https://fabiseitz.de/sponsor.html](https://fabiseitz.de/sponsor.html)
+<!-- readme:support-end -->
+
+<!-- readme:footer-start -->
+## 🤖 Autonomous Agent Commands
+
+Interact with `faserf-hermes-agent[bot]` in issues and pull requests:
+
+- `@faserf-hermes-agent review` — Request an on-demand automated code review.
+- `@faserf-hermes-agent resolve` — Request autonomous investigation and bugfix PR generation.
+- `@faserf-hermes-agent help` — Display supported commands and capabilities.
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome via the [issues page](https://github.com/FaserF/ha-oraclecloud/issues).
+
+## 📄 License
+
+Distributed under the [MIT License](LICENSE).
+<!-- readme:footer-end -->

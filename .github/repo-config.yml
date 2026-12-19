@@ -1,0 +1,44 @@
+type: ha-integration
+ha_integration:
+  domain: oraclecloud
+  categories:
+  - computers_network.cloud_developer_tools
+  - computers_network.nas_servers
+  min_ha_version: 2024.12.0
+profile: full
+openhands:
+  enabled: true
+  auto_triage: true
+  interactive_commands: true
+code_review:
+  enabled: true
+releases:
+  enabled: true
+permissions:
+  allow_collaborators: true
+  public_actions:
+  - review
+  - help
+  restricted_actions:
+  - resolve
+  - autofix
+  - pause
+deprecated: false
+pages:
+  enabled: true
+sponsors:
+  enabled: true
+  github: FaserF
+  paypal: FaserF
+readme:
+  managed: true
+  owner: FaserF
+  repo_name: ha-oraclecloud
+  title: Oracle Cloud Infrastructure
+  tagline: Homeassistant Integration to interact with Oracle Cloud and manage VMs
+  docs_url: https://faserf.github.io/ha-oraclecloud/
+  banner:
+    mode: capsule
+  quick_links: true
+  show_support: true
+  show_agent_commands: true
