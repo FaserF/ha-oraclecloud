@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "OCI API Credentials",
-        "description": "Enter your Oracle Cloud Infrastructure API credentials. You can find these in the OCI Console under Identity > Users > User Details > API Keys.",
+        "description": "{start_banner}\n\nEnter your Oracle Cloud Infrastructure API credentials. You can find these in the OCI Console under Identity > Users > User Details > API Keys.",
         "data": {
           "tenancy": "Tenancy OCID",
           "user": "User OCID",
@@ -37,7 +37,7 @@
       },
       "privacy": {
         "title": "Data Processing & Privacy",
-        "description": "**{integration_name}** — Transparency Summary:\n\n- **Data processed:** {data_scope}\n- **Destination:** {destination}\n- **Update frequency:** {frequency}\n- **Local storage:** {storage}",
+        "description": "**{integration_name}** — Transparency Summary:\n\n- **Data processed:** {data_scope}\n- **External APIs / Data sources:** {external_apis}\n- **Destination:** {destination}\n- **Update frequency:** {frequency}\n- **Local storage:** {storage}",
         "data": {
           "privacy_accepted": "I understand and accept this data processing"
         }
@@ -47,15 +47,25 @@
       "cannot_connect": "Failed to connect to Oracle Cloud API",
       "invalid_auth": "Invalid authentication credentials",
       "unknown": "Unexpected error",
-      "privacy_required": "Please confirm the data processing notice to continue."
+      "privacy_required": "Please confirm the data processing notice to continue.",
+      "timeout": "Connection timed out. Please try again.",
+      "invalid_url": "Invalid URL format.",
+      "no_results": "No matching results found. Please adjust your search."
     },
     "abort": {
       "already_configured": "Device is already configured",
       "reconfigure_successful": "Re-configuration was successful",
-      "reauth_successful": "Re-authentication was successful"
+      "reauth_successful": "Re-authentication was successful",
+      "single_instance_allowed": "Only a single instance is supported.",
+      "unknown": "Unexpected error occurred."
     },
     "progress": {
-      "connecting": "Connecting and validating configuration..."
+      "connecting": "Connecting and validating configuration...",
+      "discovering": "Searching for local services and devices...",
+      "searching": "Searching available entries...",
+      "validating": "Validating credentials and fetching metadata...",
+      "authenticating": "Authenticating with service...",
+      "loading": "Loading options and service capabilities..."
     }
   },
   "options": {

@@ -19,7 +19,12 @@ from homeassistant.config_entries import (
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
 
-from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
+from .config_flow_base import (
+    BaseConfigFlow,
+    BaseOptionsFlow,
+    build_password_selector,
+    build_text_selector,
+)
 from .const import (
     CONF_COMPARTMENT,
     CONF_FINGERPRINT,
@@ -42,12 +47,12 @@ class InvalidAuth(HomeAssistantError):
 
 STEP_USER_DATA_SCHEMA = vol.Schema(
     {
-        vol.Required(CONF_TENANCY): str,
-        vol.Required(CONF_USER): str,
-        vol.Required(CONF_FINGERPRINT): str,
-        vol.Required(CONF_REGION): str,
-        vol.Required(CONF_KEY_CONTENT): str,
-        vol.Optional(CONF_COMPARTMENT): str,
+        vol.Required(CONF_TENANCY): build_text_selector(),
+        vol.Required(CONF_USER): build_text_selector(),
+        vol.Required(CONF_FINGERPRINT): build_text_selector(),
+        vol.Required(CONF_REGION): build_text_selector(),
+        vol.Required(CONF_KEY_CONTENT): build_text_selector(multiline=True),
+        vol.Optional(CONF_COMPARTMENT): build_text_selector(),
     }
 )
 
