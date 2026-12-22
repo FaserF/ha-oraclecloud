@@ -22,7 +22,6 @@ from homeassistant.exceptions import HomeAssistantError
 from .config_flow_base import (
     BaseConfigFlow,
     BaseOptionsFlow,
-    build_password_selector,
     build_text_selector,
 )
 from .const import (
