@@ -53,8 +53,11 @@ else:
     _sys.modules["config_flow_helpers"] = _cf_helpers
     _helpers_spec.loader.exec_module(_cf_helpers)
 
-for _sym in _cf_helpers.__all__:
-    globals()[_sym] = getattr(_cf_helpers, _sym)
+if TYPE_CHECKING:
+    from .config_flow_helpers import *  # noqa: F403
+else:
+    for _sym in _cf_helpers.__all__:
+        globals()[_sym] = getattr(_cf_helpers, _sym)
 
 _LOGGER = logging.getLogger(__name__)
 type NextStep = Callable[[], Any]

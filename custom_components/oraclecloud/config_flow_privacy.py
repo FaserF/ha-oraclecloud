@@ -27,7 +27,7 @@ _SKIP_PY_FILES = frozenset(
 )
 
 
-def _get_intro():
+def _get_intro() -> Any:
     if __package__:
         from . import config_flow_introspection as _mod
     else:
