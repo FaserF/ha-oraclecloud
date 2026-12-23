@@ -44,7 +44,7 @@ Homeassistant Integration to interact with Oracle Cloud and manage VMs (`v1.1.5-
 - **Type:** `ha-integration`
 - **Repository:** `https://github.com/FaserF/ha-oraclecloud`
 - **HA Domain:** `oraclecloud` (`cloud_polling`)
-- **Detected CLI Flags:** 13 option(s)
+- **Detected CLI Flags:** 3 option(s)
 
 ## 📋 Prerequisites
 
