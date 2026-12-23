@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "domain": "oraclecloud",
+  "integration_name": "Oracle Cloud Infrastructure",
+  "panel": {
+    "element": "oraclecloud-panel",
+    "entry": "custom_components/oraclecloud/static/panel/oraclecloud-panel.js",
+    "title": "Oracle Cloud Infrastructure"
+  },
+  "config_entries": [
+    {
+      "entry_id": "oraclecloud_demo_entry",
+      "domain": "oraclecloud",
+      "title": "Oracle Cloud Infrastructure (Demo)",
+      "state": "loaded",
+      "supports_options": true
+    }
+  ],
+  "devices": [
+    {
+      "id": "oraclecloud_demo_device",
+      "name": "Oracle Cloud Infrastructure Hub",
+      "manufacturer": "FaserF",
+      "model": "Oracle Cloud Infrastructure",
+      "sw_version": "1.0.0",
+      "identifiers": [["oraclecloud", "demo"]]
+    }
+  ],
+  "entities": [
+    {
+      "entity_id": "sensor.oraclecloud_status",
+      "platform": "oraclecloud",
+      "device_id": "oraclecloud_demo_device",
+      "config_entry_id": "oraclecloud_demo_entry",
+      "name": "Status",
+      "original_name": "Status",
+      "disabled_by": null
+    },
+    {
+      "entity_id": "switch.oraclecloud_enabled",
+      "platform": "oraclecloud",
+      "device_id": "oraclecloud_demo_device",
+      "config_entry_id": "oraclecloud_demo_entry",
+      "name": "Enabled",
+      "original_name": "Enabled",
+      "disabled_by": null
+    }
+  ],
+  "states": {
+    "sensor.oraclecloud_status": {
+      "entity_id": "sensor.oraclecloud_status",
+      "state": "Connected",
+      "attributes": { "friendly_name": "Status" },
+      "last_changed": "2026-12-21T10:00:00+00:00",
+      "last_updated": "2026-12-21T10:00:00+00:00"
+    },
+    "switch.oraclecloud_enabled": {
+      "entity_id": "switch.oraclecloud_enabled",
+      "state": "on",
+      "attributes": { "friendly_name": "Enabled" },
+      "last_changed": "2026-12-21T10:00:00+00:00",
+      "last_updated": "2026-12-21T10:00:00+00:00"
+    }
+  },
+  "options_flow": {
+    "flow_id": "oraclecloud_demo_flow",
+    "type": "form",
+    "step_id": "init",
+    "data_schema": [
+      { "name": "scan_interval", "type": "integer", "default": 30, "description": { "suggested_value": 30 } }
+    ]
+  },
+  "translations": {},
+  "ws_responses": {},
+  "scenarios": {
+    "default": { "label": "Normal Operation", "states": {} },
+    "attention": {
+      "label": "Warning State",
+      "states": {
+        "sensor.oraclecloud_status": { "state": "Degraded", "attributes": { "friendly_name": "Status" } }
+      }
+    }
+  }
+}
