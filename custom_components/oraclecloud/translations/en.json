@@ -82,6 +82,15 @@
           "region": "Region (e.g., eu-frankfurt-1)",
           "key_content": "Private Key (PEM format)",
           "compartment": "Compartment OCID (optional)"
+        },
+        "sections": {
+          "github_api": {
+            "name": "GitHub API (Optional)",
+            "description": "Optional GitHub API token for higher rate limits (5,000 req/h). If HA Sentinel is installed and connected to GitHub, it is used automatically.",
+            "data": {
+              "github_token": "GitHub Personal Access Token (optional override)"
+            }
+          }
         }
       }
     },
