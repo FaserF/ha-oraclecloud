@@ -28,9 +28,9 @@ Homeassistant Integration to interact with Oracle Cloud and manage VMs
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
-## 📖 Documentation & Guides
+## 📖 Website, Live Demo & Documentation
 
-> Browse the interactive documentation UI at **[https://faserf.github.io/ha-oraclecloud/](https://faserf.github.io/ha-oraclecloud/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
+> Explore the website & interactive documentation at **[https://faserf.github.io/ha-oraclecloud/](https://faserf.github.io/ha-oraclecloud/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
 
 [🛡️ Security](https://faserf.github.io/ha-oraclecloud/security/)
 <!-- readme:docs-end -->
