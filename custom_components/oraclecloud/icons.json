@@ -1,0 +1,9 @@
+{
+  "entity": {
+    "sensor": {
+      "default": {
+        "default": "mdi:cloud-outline"
+      }
+    }
+  }
+}
