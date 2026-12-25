@@ -1,14 +1,14 @@
 <!-- readme:header-start -->
 <!-- ha-marketplace:exclude-start -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=03a9f4&height=200&section=header&text=Oracle%20Cloud%20Infrastructure&fontSize=44&fontColor=ffffff&fontAlignY=40&desc=Homeassistant%20Integration%20to%20interact%20with%20Oracle%20Cloud%20and%20manage%20VMs&descAlignY=68&descSize=18" alt="Oracle Cloud Infrastructure Banner" width="100%">
+  <img src="https://opengraph.githubassets.com/1/FaserF/ha-oraclecloud" alt="Oracle Cloud Infrastructure Banner" width="100%">
 </p>
 <!-- ha-marketplace:exclude-end -->
 
 # Oracle Cloud Infrastructure
 
 <!-- ha-marketplace:exclude-start -->
-[![CI](https://github.com/FaserF/ha-oraclecloud/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/ha-oraclecloud/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/FaserF/ha-oraclecloud/ci.yml?label=CI&style=flat-square)](https://github.com/FaserF/ha-oraclecloud/actions/workflows/ci.yml)
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-oraclecloud/latest/oraclecloud.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-oraclecloud/releases)
 [![GitHub Release](https://img.shields.io/github/v/release/FaserF/ha-oraclecloud?style=flat-square)](https://github.com/FaserF/ha-oraclecloud/releases)
 [![License](https://img.shields.io/github/license/FaserF/ha-oraclecloud.svg?style=flat-square)](LICENSE)
@@ -21,10 +21,7 @@ Homeassistant Integration to interact with Oracle Cloud and manage VMs
 
 ## 🧭 Quick Links
 
-| | | | |
-| :--- | :--- | :--- | :--- |
-| [📖 Docs](https://faserf.github.io/ha-oraclecloud/) | [✨ Features](#-features) | [📦 Installation](#-installation) | [🐛 Issues](https://github.com/FaserF/ha-oraclecloud/issues) |
-| [🏠 All HA Projects](https://fabiseitz.de/ha) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
+[📖 Docs](https://faserf.github.io/ha-oraclecloud/) · [✨ Features](#-features) · [📦 Installation](#-installation) · [🐛 Issues](https://github.com/FaserF/ha-oraclecloud/issues) · [🏠 All HA Projects](https://fabiseitz.de/ha) · [🤝 Contributing](#-contributing) · [❤️ Support](#-support-this-project) · [📄 License](#-license)
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
