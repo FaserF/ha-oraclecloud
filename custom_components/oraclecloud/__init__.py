@@ -10,6 +10,7 @@ from homeassistant.core import HomeAssistant
 
 from .const import DOMAIN
 from .frontend import async_setup_frontend
+from .pii_migration import async_sanitize_entry_and_registry
 
 PLATFORMS: list[Platform] = [
     Platform.SENSOR,
@@ -22,6 +23,7 @@ PLATFORMS: list[Platform] = [
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up Oracle Cloud Infrastructure from a config entry."""
+    await async_sanitize_entry_and_registry(hass, entry, "Oracle Cloud Infrastructure")
     await hass.async_add_import_executor_job(
         importlib.import_module, "custom_components.oraclecloud.coordinator"
     )

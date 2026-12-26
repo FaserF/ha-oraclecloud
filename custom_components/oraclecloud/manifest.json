@@ -28,5 +28,5 @@
     "oci==2.195.0",
     "faserf-ha-templates@https://github.com/FaserF/repo-template/releases/download/v9.2.1/faserf_ha_templates-9.2.1-py3-none-any.whl"
   ],
-  "version": "1.1.5-dev0"
+  "version": "1.2.3"
 }

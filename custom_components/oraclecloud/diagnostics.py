@@ -17,7 +17,11 @@ TO_REDACT = {
     CONF_KEY_CONTENT,
     "id",
     "compartment_id",
+    "public_ip",
+    "private_ip",
+    "email",
 }
+ISSUE_KEYS_TO_REDACT = TO_REDACT | {"ocid", "hostname", "fqdn", "entry_title"}
 
 
 async def async_get_config_entry_diagnostics(
