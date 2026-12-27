@@ -482,31 +482,18 @@ class OCIUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             account_data["buckets"] = future_buckets.result()
             account_data["volumes"] = future_volumes.result()
 
-        total_used_arm_ocpu = 0.0
-        total_used_arm_mem = 0.0
-        for inst_data in results.values():
-            inst = inst_data["instance"]
-            if inst.shape and "a1" in inst.shape.lower():
-                if hasattr(inst, "shape_config") and inst.shape_config:
-                    total_used_arm_ocpu += inst.shape_config.ocpus
-                    total_used_arm_mem += inst.shape_config.memory_in_gbs
-
-        account_data["used_arm_ocpu"] = total_used_arm_ocpu
-        account_data["used_arm_mem"] = total_used_arm_mem
-
+        arm_cfgs = [
+            d["instance"].shape_config for d in results.values()
+            if d["instance"].shape and "a1" in d["instance"].shape.lower() and getattr(d["instance"], "shape_config", None)
+        ]
+        account_data["used_arm_ocpu"] = sum(c.ocpus for c in arm_cfgs)
+        account_data["used_arm_mem"] = sum(c.memory_in_gbs for c in arm_cfgs)
         return {"instances": results, "account": account_data}
 
     def _get_metric(
-        self,
-        metric_name: str,
-        instance_id: str,
-        start_time: datetime,
-        end_time: datetime,
-        compartment_id: str,
+        self, metric_name: str, instance_id: str, start_time: datetime, end_time: datetime, compartment_id: str,
     ) -> float | None:
         """Fetch a specific metric from OCI Monitoring."""
         self._ensure_clients()
         assert self.monitoring_client is not None
-        return fetch_oci_metric(
-            self.monitoring_client, metric_name, instance_id, compartment_id
-        )
+        return fetch_oci_metric(self.monitoring_client, metric_name, instance_id, compartment_id)
