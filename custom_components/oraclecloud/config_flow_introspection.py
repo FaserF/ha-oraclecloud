@@ -12,6 +12,7 @@ import ast
 import functools
 import json
 import re
+from contextlib import suppress
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
@@ -133,24 +134,18 @@ def _package_fingerprint(pkg: Path) -> str:
     parts: list[str] = []
     manifest_p = pkg / "manifest.json"
     if manifest_p.is_file():
-        try:
+        with suppress(OSError):
             st = manifest_p.stat()
             parts.append(f"m:{st.st_mtime_ns}:{st.st_size}")
-        except OSError:
-            pass
-    try:
+    with suppress(OSError):
         for pyf in sorted(pkg.rglob("*.py")):
             if "__pycache__" in pyf.parts or pyf.name in _SKIP_PY_FILES:
                 continue
-            try:
+            with suppress(OSError):
                 st = pyf.stat()
                 parts.append(
                     f"{pyf.relative_to(pkg).as_posix()}:{st.st_mtime_ns}:{st.st_size}"
                 )
-            except OSError:
-                continue
-    except OSError:
-        pass
     return "|".join(parts)
 
 

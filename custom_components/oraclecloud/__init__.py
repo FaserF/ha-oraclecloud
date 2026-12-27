@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+import logging
+
+_LOGGER = logging.getLogger(__name__)
+
 import importlib
 
 from homeassistant.config_entries import ConfigEntry
@@ -49,8 +53,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         await hass.async_add_import_executor_job(
             importlib.import_module, "custom_components.oraclecloud.diagnostics"
         )
-    except Exception:
-        pass
+    except Exception as err:
+        _LOGGER.debug("Ignoring optional setup error: %s", err)
 
     show_sidebar = bool(entry.options.get("show_in_sidebar", False))
     entry.async_on_unload(

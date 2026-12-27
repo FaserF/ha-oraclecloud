@@ -11,6 +11,14 @@
           "region": "Region (z.B. eu-frankfurt-1)",
           "key_content": "Privater Schlüssel (PEM-Format)",
           "compartment": "Compartment OCID (optional)"
+        },
+        "data_description": {
+          "tenancy": "OCI-Tenancy-OCID aus deiner Cloud-Konsole.",
+          "user": "OCI-Benutzer-OCID für die API-Authentifizierung.",
+          "fingerprint": "Fingerabdruck des API-Signaturschlüssels aus deinem OCI-Profil.",
+          "region": "OCI-Regionskennung wie z. B. eu-frankfurt-1.",
+          "key_content": "Inhalt des privaten API-Signaturschlüssels im PEM-Format.",
+          "compartment": "Optionale OCI-Compartment-OCID; Standard ist die Root-Tenancy."
         }
       },
       "reauth_confirm": {
@@ -21,6 +29,12 @@
           "region": "Region (z.B. eu-frankfurt-1)",
           "key_content": "Privater Schlüssel (PEM-Format)",
           "compartment": "Compartment OCID (optional)"
+        },
+        "data_description": {
+          "fingerprint": "Fingerabdruck des API-Signaturschlüssels aus deinem OCI-Profil.",
+          "region": "OCI-Regionskennung wie z. B. eu-frankfurt-1.",
+          "key_content": "Inhalt des privaten API-Signaturschlüssels im PEM-Format.",
+          "compartment": "Optionale OCI-Compartment-OCID; Standard ist die Root-Tenancy."
         }
       },
       "reconfigure": {
@@ -33,6 +47,14 @@
           "region": "Region (z.B. eu-frankfurt-1)",
           "key_content": "Privater Schlüssel (PEM-Format)",
           "compartment": "Compartment OCID (optional)"
+        },
+        "data_description": {
+          "tenancy": "OCI-Tenancy-OCID aus deiner Cloud-Konsole.",
+          "user": "OCI-Benutzer-OCID für die API-Authentifizierung.",
+          "fingerprint": "Fingerabdruck des API-Signaturschlüssels aus deinem OCI-Profil.",
+          "region": "OCI-Regionskennung wie z. B. eu-frankfurt-1.",
+          "key_content": "Inhalt des privaten API-Signaturschlüssels im PEM-Format.",
+          "compartment": "Optionale OCI-Compartment-OCID; Standard ist die Root-Tenancy."
         }
       },
       "privacy": {
@@ -42,6 +64,11 @@
           "privacy_accepted": "Ich habe die Datenverarbeitung verstanden und akzeptiere sie",
           "sentinel_issues_opt_in": "Optional: Geschwärzte Fehler- & Diagnoseberichte über HA Sentinel teilen",
           "sentinel_analytics_opt_in": "Optional: Anonyme Nutzungszähler über HA Sentinel teilen"
+        },
+        "data_description": {
+          "privacy_accepted": "Bestätige, dass du die Datenverarbeitung dieser Integration geprüft hast.",
+          "sentinel_issues_opt_in": "Optional bereinigte Fehler- und Diagnoseberichte mit HA Sentinel teilen.",
+          "sentinel_analytics_opt_in": "Optional anonyme Nutzungszähler mit HA Sentinel teilen."
         }
       }
     },
@@ -89,8 +116,19 @@
             "description": "Optionaler GitHub-API-Token für höhere Limits (5.000 Anfr./h). Wenn HA Sentinel installiert und mit GitHub verbunden ist, wird es automatisch genutzt.",
             "data": {
               "github_token": "GitHub Personal Access Token (optionales Override)"
+            },
+            "data_description": {
+              "github_token": "Optionales GitHub Personal Access Token zur Erhöhung der API-Limits für Update-Prüfungen."
             }
           }
+        },
+        "data_description": {
+          "tenancy": "OCI-Tenancy-OCID aus deiner Cloud-Konsole.",
+          "user": "OCI-Benutzer-OCID für die API-Authentifizierung.",
+          "fingerprint": "Fingerabdruck des API-Signaturschlüssels aus deinem OCI-Profil.",
+          "region": "OCI-Regionskennung wie z. B. eu-frankfurt-1.",
+          "key_content": "Inhalt des privaten API-Signaturschlüssels im PEM-Format.",
+          "compartment": "Optionale OCI-Compartment-OCID; Standard ist die Root-Tenancy."
         }
       }
     },

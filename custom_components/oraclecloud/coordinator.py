@@ -24,6 +24,11 @@ from homeassistant.helpers.update_coordinator import (
     UpdateFailed,
 )
 
+try:
+    from homeassistant.helpers.update_coordinator import UpdateFailedUnreachable
+except ImportError:  # HA < 2026.12
+    UpdateFailedUnreachable = UpdateFailed  # type: ignore[misc,assignment]
+
 from .const import (
     CONF_COMPARTMENT,
     CONF_FINGERPRINT,
@@ -34,15 +39,14 @@ from .const import (
     DOMAIN,
     LOGGER,
 )
+from .coordinator_metrics import fetch_oci_metric
 
-# Suppress urllib3 strict parameter warning from OCI SDK
 warnings.filterwarnings(
     "ignore",
     category=FutureWarning,
     module="urllib3",
     message=".*strict.*",
 )
-
 
 class OCIUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     """Class to manage fetching OCI data for all instances."""
@@ -120,7 +124,7 @@ class OCIUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 raise ConfigEntryAuthFailed(
                     f"Authentication failed with OCI API (status {err.status}): {err.message}"
                 ) from err
-            raise UpdateFailed(f"Error communicating with OCI API: {err}") from err
+            raise UpdateFailedUnreachable(f"Error communicating with OCI API: {type(err).__name__}: {err}") from err
         except Exception as err:
             if isinstance(err, oci.exceptions.ServiceError) or (
                 hasattr(err, "status") and err.status in (401, 403)
@@ -149,14 +153,13 @@ class OCIUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         """Fetch data for all instances in the compartment."""
         self._ensure_clients()
 
-        # Fetch username once if not already fetched
         if self.identity_client and self.username == self.config["user"]:
             try:
                 user = self.identity_client.get_user(self.config["user"]).data
                 if user.name:
                     self.username = user.name
-            except Exception:
-                pass
+            except Exception as err:
+                LOGGER.debug("Could not fetch OCI username: %s", err)
         assert self.compute_client is not None
         assert self.network_client is not None
 
@@ -171,7 +174,6 @@ class OCIUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
             instance_id = instance.id
 
-            # Get OS Details
             os_name = None
             os_version = None
             if hasattr(instance.source_details, "image_id"):
@@ -183,14 +185,13 @@ class OCIUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                             "os_name": image.os_name,
                             "os_version": image.os_version,
                         }
-                    except Exception:
-                        pass
+                    except Exception as err:
+                        LOGGER.debug("Could not fetch OCI image %s: %s", image_id, err)
 
                 if image_id in self.image_cache:
                     os_name = self.image_cache[image_id]["os_name"]
                     os_version = self.image_cache[image_id]["os_version"]
 
-            # Get VNIC for Public/Private IP
             vnics = self.compute_client.list_vnic_attachments(
                 compartment_id=instance.compartment_id, instance_id=instance_id
             ).data
@@ -404,8 +405,8 @@ class OCIUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                                 "count": b_details.approximate_count,
                             }
                         )
-                    except Exception:
-                        pass
+                    except Exception as err:
+                        LOGGER.debug("Could not fetch OCI bucket %s: %s", bucket.name, err)
                 return res
             except Exception as err:
                 LOGGER.debug("Failed to fetch buckets: %s", err)
@@ -422,7 +423,6 @@ class OCIUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 for vol in vols:
                     if vol.lifecycle_state == "TERMINATED":
                         continue
-                    # Fetch volume metrics if available
                     now_utc = datetime.now(UTC)
                     start_metric = now_utc - timedelta(minutes=10)
                     throttled_ios = self._get_metric(
@@ -482,7 +482,6 @@ class OCIUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             account_data["buckets"] = future_buckets.result()
             account_data["volumes"] = future_volumes.result()
 
-        # Calculate total used ARM resources
         total_used_arm_ocpu = 0.0
         total_used_arm_mem = 0.0
         for inst_data in results.values():
@@ -508,72 +507,6 @@ class OCIUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         """Fetch a specific metric from OCI Monitoring."""
         self._ensure_clients()
         assert self.monitoring_client is not None
-
-        # Some metrics have different names depending on the agent version or instance type
-        metric_names = [metric_name]
-        if metric_name == "NetworkBytesIn":
-            metric_names.append("NetworksBytesIn")
-        elif metric_name == "NetworkBytesOut":
-            metric_names.append("NetworksBytesOut")
-        elif metric_name == "DiskUtilization":
-            metric_names.append("FilesystemUtilization")
-            metric_names.append("DiskUtilizationPercentage")
-
-        elif metric_name == "MemoryUtilization":
-            metric_names.append("MemoryUtilizationPercentage")
-        namespaces = [
-            "oci_computeagent",
-            "oci_compute_infrastructure",
-            "oci_vmi_resource_utilization",
-        ]
-        if (
-            metric_name.startswith("Network")
-            or metric_name.startswith("DiskBytes")
-            or metric_name.startswith("DiskIops")
-            or metric_name.startswith("Vnic")
-            or metric_name.startswith("Volume")
-        ):
-            namespaces = [
-                "oci_compute_infrastructure",
-                "oci_computeagent",
-                "oci_vmi_resource_utilization",
-                "oci_vcn",
-                "oci_blockstore",
-            ]
-
-        # Cloud monitoring data often has a propagation delay.
-        # We look back 60 minutes and add a 2-minute buffer from "now" to ensure data is available.
-        now = datetime.now(UTC)
-        end_time_eff = now - timedelta(minutes=2)
-        start_time_eff = now - timedelta(minutes=62)
-
-        for namespace in namespaces:
-            for name in metric_names:
-                for interval in ("[1m]", "[5m]"):
-                    try:
-                        details = oci.monitoring.models.SummarizeMetricsDataDetails(
-                            namespace=namespace,
-                            query=f'{name}{interval}{{resourceId="{instance_id}"}}.mean()',
-                            start_time=start_time_eff,
-                            end_time=end_time_eff,
-                        )
-                        stats = self.monitoring_client.summarize_metrics_data(
-                            compartment_id, details
-                        ).data
-
-                        if stats and stats[0].aggregated_datapoints:
-                            # Return the latest available data point in the window
-                            val = stats[0].aggregated_datapoints[-1].value
-                            if val is not None:
-                                return round(float(val), 2)
-
-                    except Exception as err:
-                        LOGGER.debug(
-                            "Failed to fetch metric %s (%s) from %s for %s: %s",
-                            name,
-                            interval,
-                            namespace,
-                            instance_id,
-                            err,
-                        )
-        return None
+        return fetch_oci_metric(
+            self.monitoring_client, metric_name, instance_id, compartment_id
+        )
