@@ -60,6 +60,41 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     entry.async_on_unload(
         await async_setup_frontend(hass, show_in_sidebar=show_sidebar)
     )
+
+    if not hass.services.has_service(DOMAIN, "create_backup"):
+        import voluptuous as vol
+        from homeassistant.core import ServiceCall, SupportsResponse
+
+        from .oci_backups import async_create_oci_backup
+
+        async def _handle_create_backup(call: ServiceCall) -> dict[str, object]:
+            entries = hass.data.get(DOMAIN) or {}
+            coord = next(iter(entries.values()), None)
+            if coord is None:
+                raise RuntimeError("No oraclecloud entry loaded")
+            return await async_create_oci_backup(
+                hass,
+                coord,
+                resource_type=str(call.data["resource_type"]),
+                resource_id=str(call.data["resource_id"]),
+                availability_domain=str(call.data.get("availability_domain") or ""),
+                display_name=call.data.get("display_name"),
+            )
+
+        hass.services.async_register(
+            DOMAIN,
+            "create_backup",
+            _handle_create_backup,
+            schema=vol.Schema(
+                {
+                    vol.Required("resource_type"): str,
+                    vol.Required("resource_id"): str,
+                    vol.Optional("availability_domain", default=""): str,
+                    vol.Optional("display_name"): str,
+                }
+            ),
+            supports_response=SupportsResponse.OPTIONAL,
+        )
     return True
 
 

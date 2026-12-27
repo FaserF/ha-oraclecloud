@@ -108,7 +108,14 @@
           "fingerprint": "Fingerprint",
           "region": "Region (e.g., eu-frankfurt-1)",
           "key_content": "Private Key (PEM format)",
-          "compartment": "Compartment OCID (optional)"
+          "compartment": "Compartment OCID (optional)",
+          "enable_os_updates": "Enable OS Management Hub updates",
+          "enable_compute_image_updates": "Enable Compute Platform Image updates",
+          "enable_database_updates": "Enable Autonomous DB and DB System updates",
+          "enable_mysql_updates": "Enable MySQL HeatWave updates",
+          "enable_oke_updates": "Enable OKE Cluster and Node Pool updates",
+          "auto_backup": "Enable automatic backups",
+          "backup_retention_days": "Backup retention days"
         },
         "sections": {
           "github_api": {
@@ -128,7 +135,14 @@
           "fingerprint": "API signing key fingerprint from your OCI user profile.",
           "region": "OCI region identifier such as eu-frankfurt-1.",
           "key_content": "Contents of the PEM private API signing key.",
-          "compartment": "Optional OCI Compartment OCID; defaults to the root tenancy."
+          "compartment": "Optional OCI Compartment OCID; defaults to the root tenancy.",
+          "enable_os_updates": "Enable OS Management Hub updates for managed instances.",
+          "enable_compute_image_updates": "Enable Compute Platform Image update checks.",
+          "enable_database_updates": "Enable Autonomous DB and Base DB System update checks.",
+          "enable_mysql_updates": "Enable MySQL HeatWave update checks.",
+          "enable_oke_updates": "Enable OKE Cluster and Node Pool update checks.",
+          "auto_backup": "Automatically create backups before updates.",
+          "backup_retention_days": "Number of days to retain backups before automatic deletion."
         }
       }
     },

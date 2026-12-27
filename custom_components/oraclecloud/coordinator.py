@@ -83,6 +83,10 @@ class OCIUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.object_storage_client: oci.object_storage.ObjectStorageClient | None = None
         self.identity_client: oci.identity.IdentityClient | None = None
         self.username: str = entry.data[CONF_USER]
+        self._entry = entry
+        from .coordinator_updates import OCIUpdatePoller
+
+        self._update_poller = OCIUpdatePoller(self.config, self.compartment_id)
 
     def _ensure_clients(self) -> None:
         """Ensure OCI clients are initialized. Must be called from the executor."""
@@ -425,27 +429,9 @@ class OCIUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                         continue
                     now_utc = datetime.now(UTC)
                     start_metric = now_utc - timedelta(minutes=10)
-                    throttled_ios = self._get_metric(
-                        "VolumeThrottledIOs",
-                        vol.id,
-                        start_metric,
-                        now_utc,
-                        vol.compartment_id,
-                    )
-                    read_throughput = self._get_metric(
-                        "VolumeReadThroughput",
-                        vol.id,
-                        start_metric,
-                        now_utc,
-                        vol.compartment_id,
-                    )
-                    write_throughput = self._get_metric(
-                        "VolumeWriteThroughput",
-                        vol.id,
-                        start_metric,
-                        now_utc,
-                        vol.compartment_id,
-                    )
+                    throttled_ios = self._get_metric("VolumeThrottledIOs", vol.id, start_metric, now_utc, vol.compartment_id)
+                    read_throughput = self._get_metric("VolumeReadThroughput", vol.id, start_metric, now_utc, vol.compartment_id)
+                    write_throughput = self._get_metric("VolumeWriteThroughput", vol.id, start_metric, now_utc, vol.compartment_id)
                     res.append(
                         {
                             "id": vol.id,
@@ -488,7 +474,13 @@ class OCIUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         ]
         account_data["used_arm_ocpu"] = sum(c.ocpus for c in arm_cfgs)
         account_data["used_arm_mem"] = sum(c.memory_in_gbs for c in arm_cfgs)
-        return {"instances": results, "account": account_data}
+        from .coordinator_updates import poll_updates_for_coordinator
+
+        oci_updates = poll_updates_for_coordinator(
+            self._update_poller, dict(self._entry.options or {}), results,
+            self.image_cache, self.compute_client, account_data.get("announcement_details") or [],
+        )
+        return {"instances": results, "account": account_data, "oci_updates": oci_updates}
 
     def _get_metric(
         self, metric_name: str, instance_id: str, start_time: datetime, end_time: datetime, compartment_id: str,

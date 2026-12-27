@@ -1,2 +1,18 @@
-# Placeholder for services
-# This integration currently doesn't require custom services beyond standard reboot/start/stop buttons.
+# Services for Oracle Cloud Infrastructure integration
+create_backup:
+  name: Create Backup
+  description: Creates a native OCI backup for the specified resource.
+  fields:
+    resource_id:
+      required: true
+      selector:
+        text:
+    backup_type:
+      required: true
+      selector:
+        select:
+          options:
+            - "instance_boot_volume"
+            - "autonomous_database"
+            - "db_system"
+            - "mysql_heatwave"

@@ -25,7 +25,14 @@ from .config_flow_base import (
     build_text_selector,
 )
 from .const import (
+    CONF_AUTO_BACKUP,
+    CONF_BACKUP_RETENTION_DAYS,
     CONF_COMPARTMENT,
+    CONF_ENABLE_COMPUTE_IMAGE_UPDATES,
+    CONF_ENABLE_DATABASE_UPDATES,
+    CONF_ENABLE_MYSQL_UPDATES,
+    CONF_ENABLE_OKE_UPDATES,
+    CONF_ENABLE_OS_UPDATES,
     CONF_FINGERPRINT,
     CONF_KEY_CONTENT,
     CONF_REGION,
@@ -281,6 +288,34 @@ class OracleCloudOptionsFlowHandler(BaseOptionsFlow):
                 vol.Optional(
                     CONF_COMPARTMENT, default=data.get(CONF_COMPARTMENT, "")
                 ): str,
+                vol.Optional(
+                    CONF_ENABLE_OS_UPDATES,
+                    default=data.get(CONF_ENABLE_OS_UPDATES, True),
+                ): bool,
+                vol.Optional(
+                    CONF_ENABLE_COMPUTE_IMAGE_UPDATES,
+                    default=data.get(CONF_ENABLE_COMPUTE_IMAGE_UPDATES, True),
+                ): bool,
+                vol.Optional(
+                    CONF_ENABLE_DATABASE_UPDATES,
+                    default=data.get(CONF_ENABLE_DATABASE_UPDATES, True),
+                ): bool,
+                vol.Optional(
+                    CONF_ENABLE_MYSQL_UPDATES,
+                    default=data.get(CONF_ENABLE_MYSQL_UPDATES, True),
+                ): bool,
+                vol.Optional(
+                    CONF_ENABLE_OKE_UPDATES,
+                    default=data.get(CONF_ENABLE_OKE_UPDATES, True),
+                ): bool,
+                vol.Optional(
+                    CONF_AUTO_BACKUP,
+                    default=data.get(CONF_AUTO_BACKUP, True),
+                ): bool,
+                vol.Optional(
+                    CONF_BACKUP_RETENTION_DAYS,
+                    default=data.get(CONF_BACKUP_RETENTION_DAYS, 30),
+                ): int,
             }
         )
 

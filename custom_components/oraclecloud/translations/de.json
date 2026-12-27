@@ -108,7 +108,14 @@
           "fingerprint": "Fingerabdruck",
           "region": "Region (z.B. eu-frankfurt-1)",
           "key_content": "Privater Schlüssel (PEM-Format)",
-          "compartment": "Compartment OCID (optional)"
+          "compartment": "Compartment OCID (optional)",
+          "enable_os_updates": "OS Management Hub Updates aktivieren",
+          "enable_compute_image_updates": "Compute Platform Image Updates aktivieren",
+          "enable_database_updates": "Autonomous DB und DB System Updates aktivieren",
+          "enable_mysql_updates": "MySQL HeatWave Updates aktivieren",
+          "enable_oke_updates": "OKE Cluster und Node Pool Updates aktivieren",
+          "auto_backup": "Automatische Sicherungen aktivieren",
+          "backup_retention_days": "Sicherungsaufbewahrung in Tagen"
         },
         "sections": {
           "github_api": {
@@ -128,7 +135,14 @@
           "fingerprint": "Fingerabdruck des API-Signaturschlüssels aus deinem OCI-Profil.",
           "region": "OCI-Regionskennung wie z. B. eu-frankfurt-1.",
           "key_content": "Inhalt des privaten API-Signaturschlüssels im PEM-Format.",
-          "compartment": "Optionale OCI-Compartment-OCID; Standard ist die Root-Tenancy."
+          "compartment": "Optionale OCI-Compartment-OCID; Standard ist die Root-Tenancy.",
+          "enable_os_updates": "OS Management Hub Updates für verwaltete Instanzen aktivieren.",
+          "enable_compute_image_updates": "Compute Platform Image Update-Prüfungen aktivieren.",
+          "enable_database_updates": "Autonomous DB und Base DB System Update-Prüfungen aktivieren.",
+          "enable_mysql_updates": "MySQL HeatWave Update-Prüfungen aktivieren.",
+          "enable_oke_updates": "OKE Cluster und Node Pool Update-Prüfungen aktivieren.",
+          "auto_backup": "Vor Updates automatisch Sicherungen erstellen.",
+          "backup_retention_days": "Anzahl der Tage, für die Sicherungen vor der automatischen Löschung aufbewahrt werden."
         }
       }
     },
