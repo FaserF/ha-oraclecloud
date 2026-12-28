@@ -64,6 +64,17 @@ Homeassistant Integration to interact with Oracle Cloud and manage VMs
 | `privacy_accepted` | `config:privacy` | `string/auto` | I understand and accept this data processing |
 | `sentinel_issues_opt_in` | `config:privacy` | `string/auto` | Optional: Share redacted error & diagnostic reports via HA Sentinel |
 | `sentinel_analytics_opt_in` | `config:privacy` | `string/auto` | Optional: Share anonymous usage counters via HA Sentinel |
+| `enable_os_updates` | `options:init` | `option` | Enable OS Management Hub updates |
+| `enable_compute_image_updates` | `options:init` | `option` | Enable Compute Platform Image updates |
+| `enable_database_updates` | `options:init` | `option` | Enable Autonomous DB and DB System updates |
+| `enable_mysql_updates` | `options:init` | `option` | Enable MySQL HeatWave updates |
+| `enable_oke_updates` | `options:init` | `option` | Enable OKE Cluster and Node Pool updates |
+| `auto_backup` | `options:init` | `option` | Enable automatic backups |
+| `backup_retention_days` | `options:init` | `option` | Backup retention days |
+
+## 🔌 Services & Endpoints
+
+**Home Assistant Services:** `oraclecloud.create_backup`
 
 ## 🔌 Integrations & Protocols
 

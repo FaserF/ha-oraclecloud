@@ -50,7 +50,7 @@ _IGNORED_HOSTS = (
     "example.com",
     "localhost",
     "127.0.0.1",
-    "0.0.0.0",
+    "0.0.0.0",  # nosec B104 - denylist entry, not a socket bind
     "w3.org",
     "schemas.xmlsoap.org",
     "json-schema.org",
