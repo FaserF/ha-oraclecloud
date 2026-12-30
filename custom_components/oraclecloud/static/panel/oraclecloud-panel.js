@@ -11295,31 +11295,1653 @@ function _v(e, t, n, r) {
 	else for (var s = e.length - 1; s >= 0; s--) (o = e[s]) && (a = (i < 3 ? o(a) : i > 3 ? o(t, n, a) : o(t, n)) || a);
 	return i > 3 && a && Object.defineProperty(t, n, a), a;
 }
-// panel/src/index.ts
-var ey = class extends $ {
-	constructor(...e) {
-		super(...e), this._stdSection = "status", this._handleRefresh = () => {
-			this.getOverviewCallbacks().onReload(), this.requestUpdate();
-		};
-	}
-	get repoMeta() {
-		return T;
-	}
-	renderHomeSection() {
-		return gv(this.hass, T, this._overview, this.getOverviewCallbacks());
-	}
-	renderCustomSection() {
-		return hv(T, {
-			hass: this.hass,
-			activeSection: this._stdSection,
-			onSectionChange: (e) => {
-				this._stdSection = e;
-			},
-			onRefresh: this._handleRefresh,
-			loading: this._overview.loading,
-			error: this._overview.error
-		});
-	}
-}, ty = (ey.styles = [...$.baseStyles, uv], ey);
-_v([w()], ty.prototype, "_stdSection", void 0), ty = _v([e("oraclecloud-panel")], ty);
-export { ty as HaIntegrationPanel };
+
+const ociPanelClass=(()=>{const html=j,css=s,LitElement=F,HaPanelBase=$,customElement=e,state=w,repoMeta=T,haStandardPanelStyles=uv,renderHomeView=gv,renderCustomView=hv;
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+// The upstream shell has no Chinese locale hook. Limit substitutions to panel UI.
+const labels = {
+    "About & README": "关于与说明",
+    "Settings saved.": "设置已保存。",
+    "Configure Oracle Cloud Infrastructure in Settings to add devices and entities.": "请在设置中配置 Oracle Cloud Infrastructure 以添加设备和实体。",
+    "Show only issues": "仅显示问题",
+    "Hide attributes": "收起属性",
+    Reconfigure: "重新配置",
+    "Add entry": "添加配置条目",
+    Integration: "集成",
+    "No entries found": "未找到配置条目",
+    "Release notes": "发行说明",
+    Troubleshooting: "故障排查",
+    Information: "信息",
+    Retry: "重试",
+    "Check for updates": "检查更新",
+    Updates: "更新",
+    "Save Changes": "保存更改",
+    Overview: "概览",
+    Details: "详情",
+    "Settings & About": "设置与关于",
+    Settings: "设置",
+    Refresh: "刷新",
+    Entities: "实体",
+    Devices: "设备",
+    Active: "活跃",
+    Issues: "问题",
+    All: "全部",
+    Healthy: "正常",
+    Attention: "需关注",
+    "Copy ID": "复制 ID",
+    "Copy Entity ID": "复制实体 ID",
+    "Open HA History & More Info": "查看历史和详情",
+    "Inspect Attributes": "查看属性",
+    "Hide Attrs": "收起属性",
+    Attrs: "属性",
+    "Search entities, states, or IDs...": "搜索实体、状态或 ID…",
+    "No data available": "暂无数据",
+    "No extra attributes reported.": "没有额外属性。",
+    "No matching entities": "没有匹配的实体",
+    "No entities registered yet": "尚未注册实体",
+    "Clear Filters": "清除筛选",
+    "Open Settings": "打开设置",
+    "Try clearing the search query or platform filter.": "请清除搜索词或平台筛选条件。",
+    "binary sensor": "二进制传感器",
+    "device tracker": "设备跟踪器",
+    sensor: "传感器",
+    button: "按钮",
+    update: "更新",
+    entities: "个实体",
+    Configuration: "配置",
+    About: "关于",
+    Save: "保存",
+    Cancel: "取消",
+    Close: "关闭",
+    Back: "返回",
+    Reload: "重新加载",
+    Status: "状态",
+    Diagnostics: "诊断",
+    Health: "健康状态",
+    Version: "版本",
+    Availability: "可用率",
+    "Tracked Entities": "跟踪实体",
+    "Active / Running": "活跃 / 运行中",
+    "Offline / Unknown": "离线 / 未知",
+    "Integration Domain": "集成域",
+    "Total Entities": "实体总数",
+    "Available Entities": "可用实体",
+    "Unavailable / Unknown": "不可用 / 未知",
+    "Availability Ratio": "可用率",
+    "Compute Resource Entities": "计算资源实体",
+    "Active / Running States": "活跃 / 运行状态",
+    Press: "按下",
+    "Loading...": "加载中…",
+    Documentation: "文档",
+    Support: "支持",
+    Changelog: "更新日志",
+    License: "许可证",
+    "Report issue": "报告问题",
+    General: "常规",
+    Search: "搜索",
+    "Save changes": "保存更改",
+    Reset: "重置",
+    Advanced: "高级",
+    Config: "配置",
+    Options: "选项",
+    Restart: "重启",
+};
+function translate(text) {
+    const k = text.trim();
+    const translated = Object.hasOwn(labels, k)
+        ? labels[k]
+        : k
+            .replace(/(\d+) entities across (\d+) device\(s\)$/, "$2 台设备，共 $1 个实体")
+            .replace(/^(\d+) Attention$/, "$1 项需关注")
+            .replace(/^(\d+) entities$/, "$1 个实体")
+            .replace(/^(All|binary sensor|device tracker|sensor|button|Attrs|update) (\(\d+\))$/, (_, key, count) => labels[key] + " " + count);
+    return translated === k ? text : text.replace(k, translated);
+}
+function localize(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
+        acceptNode(node) {
+            if (node instanceof Element &&
+                node.matches("style,script,code,pre,select,oci-monitor,.ha-ov-ent-info,.ha-ov-dev-head strong,.ha-ov-dev-meta,.ha-ov-ent-row > :not(.ha-ov-ent-main)"))
+                return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+        },
+    });
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        if (n instanceof Text) {
+            const next = translate(n.data);
+            if (n.data !== next)
+                n.data = next;
+        }
+        else if (n instanceof Element) {
+            for (const attr of ["title", "aria-label", "placeholder"]) {
+                const v = n.getAttribute(attr);
+                if (v && translate(v) !== v)
+                    n.setAttribute(attr, translate(v));
+            }
+            if (n.shadowRoot)
+                localize(n.shadowRoot);
+        }
+    }
+}
+function size(mib, rate = false) {
+    if (!Number.isFinite(mib))
+        return "—";
+    let v = mib * 1048576, i = 0;
+    while (v >= 1024 && i < 4) {
+        v /= 1024;
+        i++;
+    }
+    return (v.toFixed(2) +
+        " " +
+        ["B", "KiB", "MiB", "GiB", "TiB"][i] +
+        (rate ? "/s" : ""));
+}
+function rates(rows) {
+    return rows.map((r, i) => {
+        const prev = rows[i - 1];
+        const dt = prev
+            ? (Date.parse(r.last_changed) - Date.parse(prev.last_changed)) / 1000
+            : 0;
+        const diff = Number(r.state) - Number(prev?.state);
+        return {
+            last_changed: r.last_changed,
+            state: dt > 0 && dt <= 900 && diff >= 0 ? String(diff / dt) : "unknown",
+        };
+    });
+}
+// Convert local midnight in the HA time zone to a UTC instant, including DST.
+function periods(now, zone) {
+    const fmt = new Intl.DateTimeFormat("sv-SE", {
+        timeZone: zone,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23",
+    });
+    function wall(timestamp) {
+        const p = Object.fromEntries(fmt.formatToParts(timestamp).map((x) => [x.type, Number(x.value)]));
+        return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+    }
+    const d = new Date(wall(now));
+    function start(day, month = 0) {
+        const target = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + month, day);
+        let t = target;
+        for (let i = 0; i < 3; i++)
+            t += target - wall(t);
+        return t;
+    }
+    const today = start(d.getUTCDate()), first = start(1);
+    return [
+        [today, now],
+        [start(d.getUTCDate() - 1), today],
+        [first, now],
+        [start(1, -1), first],
+    ];
+}
+function total(rows, from, to) {
+    let sum = 0, coverage = 0;
+    for (let i = 1; i < rows.length; i++) {
+        const a = Date.parse(rows[i - 1].last_changed), b = Date.parse(rows[i].last_changed);
+        const diff = Number(rows[i].state) - Number(rows[i - 1].state);
+        const overlap = Math.min(to, b) - Math.max(from, a);
+        if (overlap > 0 && b - a <= 900000 && diff >= 0) {
+            sum += (diff * overlap) / (b - a);
+            coverage += overlap;
+        }
+    }
+    return { sum: coverage ? sum : NaN, partial: coverage < to - from - 180000 };
+}
+// Keep expensive month totals local to the current card and history snapshots.
+function trafficSummary() {
+    let key = "";
+    let previous, older;
+    let result = [];
+    return (ids, recent, archive, zone) => {
+        const now = Date.now();
+        const next = ids.join(",") + ":" + zone + ":" + Math.floor(now / 60000);
+        if (previous === recent && older === archive && key === next)
+            return result;
+        const ranges = periods(now, zone);
+        key = next;
+        previous = recent;
+        older = archive;
+        result = ids.map((id) => {
+            const latest = recent[id] ?? [];
+            const all = [
+                ...(archive[id] ?? []).filter((r) => !latest.length ||
+                    Date.parse(r.last_changed) < Date.parse(latest[0].last_changed)),
+                ...latest,
+            ];
+            return ranges.map(([a, b]) => total(all, a, b));
+        });
+        return result;
+    };
+}
+const monitorStyle = css `
+  :host {
+    container-type: inline-size;
+    display: block;
+    color: var(--primary-text-color);
+    font-size: 14px;
+  }
+  article,
+  figure {
+    background: var(--card-background-color, #fff);
+    border: 1px solid var(--divider-color, #ddd);
+    border-radius: 14px;
+    padding: 16px;
+    margin: 0 0 14px;
+    overflow-wrap: anywhere;
+  }
+  header,
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  strong {
+    font-size: 19px;
+    margin-inline-end: auto;
+  }
+  span,
+  button {
+    background: var(--secondary-background-color, #eee);
+    border: 0;
+    border-radius: 22px;
+    color: inherit;
+    font: inherit;
+    padding: 7px 13px;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .on {
+    background: #d6f6e7;
+    color: #09683b;
+  }
+  button[aria-pressed="true"] {
+    background: #1967d2;
+    color: white;
+  }
+  section,
+  aside,
+  footer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+    gap: 13px;
+    margin: 14px 0;
+  }
+  section {
+    border-top: 1px solid var(--divider-color, #ddd);
+    padding-top: 15px;
+  }
+  aside {
+    background: var(--secondary-background-color, #eee);
+    padding: 14px;
+    border-radius: 10px;
+  }
+  small {
+    font-size: 13px;
+    color: var(--secondary-text-color, #666);
+  }
+  b {
+    display: block;
+    font-size: 16px;
+    margin-top: 5px;
+  }
+  aside b {
+    font-size: 20px;
+  }
+  progress,
+  svg {
+    width: 100%;
+    display: block;
+    margin-top: 8px;
+    accent-color: #4285ef;
+  }
+  footer {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  }
+  figure {
+    margin: 0;
+    padding: 12px;
+  }
+  svg {
+    height: 94px;
+    background: repeating-linear-gradient(
+      transparent 0 30px,
+      var(--divider-color, #ddd) 30px 31px
+    );
+  }
+  a {
+    color: var(--primary-color, #168ac2);
+  }
+
+  section {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 10px 0;
+    padding-top: 10px;
+  }
+  section b {
+    font-size: 14px;
+    overflow-wrap: break-word;
+  }
+  aside {
+    background: color-mix(in srgb, currentColor 4%, transparent);
+    padding: 11px;
+    gap: 8px;
+  }
+  aside.metrics,
+  .memory {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  aside b {
+    font-size: clamp(14px, 1.9cqw, 19px);
+    font-variant-numeric: tabular-nums;
+  }
+  footer {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  figure {
+    padding: 9px;
+  }
+  figure strong {
+    font-size: 15px;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+  td,
+  th {
+    text-align: right;
+    padding: 6px 3px;
+    border-bottom: 1px solid var(--divider-color, #ddd);
+  }
+  td:first-child,
+  th:first-child {
+    text-align: left;
+  }
+  td:nth-child(2) {
+    color: #0b977d;
+  }
+  td:nth-child(3) {
+    color: #4285ef;
+  }
+  nav {
+    margin: 8px 0;
+  }
+  nav button {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .hosts {
+    margin: 0 0 10px;
+    gap: 6px;
+  }
+  .hosts button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border-radius: 9px;
+    padding: 8px 13px;
+    font-weight: 500;
+  }
+  .hosts i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #9ca3af;
+    flex: none;
+  }
+  .hosts i.live {
+    background: #18aa79;
+  }
+  .hosts [aria-pressed="true"] i.live {
+    background: #9dffdb;
+  }
+  .instance > header {
+    margin: 0;
+    gap: 10px;
+  }
+  .instance > header:first-child strong {
+    font-size: 18px;
+  }
+  .controls {
+    margin: 0;
+    gap: 5px;
+  }
+  .instance button,
+  .instance span {
+    font-size: 13px;
+    padding: 6px 11px;
+  }
+  .facts {
+    gap: 9px 16px;
+    margin: 12px 0;
+  }
+  .facts > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+  }
+  .facts b {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 550;
+  }
+  .facts small {
+    font-size: 12px;
+  }
+  .instance aside {
+    margin: 0;
+    padding: 10px 12px;
+  }
+  .instance .memory {
+    border-radius: 10px 10px 0 0;
+  }
+  .instance .metrics {
+    border-radius: 0 0 10px 10px;
+    border-top: 1px solid var(--divider-color, #ddd);
+    margin-bottom: 14px;
+  }
+  .instance aside b {
+    margin-top: 3px;
+    font-size: clamp(14px, 1.8cqw, 18px);
+  }
+  .instance .missing b {
+    font-size: 13px;
+    color: var(--secondary-text-color);
+    font-weight: 400;
+  }
+  .instance progress {
+    height: 5px;
+    border: 0;
+    border-radius: 6px;
+    overflow: hidden;
+    appearance: none;
+  }
+  progress::-webkit-progress-bar {
+    background: var(--divider-color, #ddd);
+  }
+  progress::-webkit-progress-value {
+    background: #4285ef;
+  }
+  .memory progress {
+    accent-color: #9564db;
+  }
+  .memory progress::-webkit-progress-value {
+    background: #9564db;
+  }
+  .history strong {
+    font-size: 16px;
+  }
+  .history button {
+    padding: 5px 10px;
+  }
+  footer {
+    margin: 10px 0;
+  }
+  figure header {
+    gap: 3px;
+    margin: 0 0 5px;
+  }
+  figure small {
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+  .axis {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 5px;
+  }
+  figure {
+    position: relative;
+  }
+  figure svg {
+    cursor: crosshair;
+  }
+  figure output {
+    position: absolute;
+    bottom: 26px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    pointer-events: none;
+    color: white;
+    background: #14233de6;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+  }
+  button:focus-visible {
+    outline: 2px solid var(--primary-color, #1967d2);
+    outline-offset: 2px;
+  }
+  figure svg {
+    height: 82px;
+    margin: 0;
+  }
+  @container (max-width:960px) {
+    .facts > div {
+      display: block;
+    }
+    .facts b {
+      margin-top: 3px;
+    }
+  }
+  @container (min-width:850px) {
+    .facts {
+      grid-template-columns: 1.12fr 1.15fr 0.88fr;
+    }
+  }
+  @container (max-width:620px) {
+    .controls {
+      width: 100%;
+    }
+    .hosts {
+      flex-wrap: nowrap;
+      overflow: auto;
+    }
+    .hosts button {
+      flex: none;
+    }
+    .instance aside > div:last-child {
+      grid-column: 1/-1;
+    }
+  }
+  @container (max-width:760px) {
+    section,
+    aside.metrics,
+    .memory,
+    footer {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @container (max-width:460px) {
+    section,
+    footer {
+      grid-template-columns: 1fr;
+    }
+    table {
+      font-size: 12px;
+    }
+    article {
+      padding: 10px;
+    }
+  }
+`;
+function trendChart(raw, rate, label, color, end, hours, zone, locale, peakLabel, empty) {
+    const begin = end - hours * 3600000;
+    const rows = (rate ? rates(raw) : raw).filter((r) => Date.parse(r.last_changed) >= begin);
+    const peak = rows.reduce((p, r) => Math.max(p, Number(r.state) || 0), 0);
+    const clock = new Intl.DateTimeFormat(locale, {
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23",
+        timeZone: zone,
+    });
+    const points = rows.filter((r) => Number.isFinite(Number(r.state)));
+    const inspect = (event) => {
+        const svg = event.currentTarget;
+        const label = svg.parentElement?.querySelector("output");
+        if (!label || !points.length)
+            return;
+        const bounds = svg.getBoundingClientRect();
+        const time = begin + ((event.clientX - bounds.left) / bounds.width) * (end - begin);
+        let l = 0, h = points.length - 1;
+        while (l < h) {
+            const mid = (l + h) >> 1;
+            if (Date.parse(points[mid].last_changed) < time)
+                l = mid + 1;
+            else
+                h = mid;
+        }
+        const closest = l > 0 &&
+            time - Date.parse(points[l - 1].last_changed) <
+                Date.parse(points[l].last_changed) - time
+            ? points[l - 1]
+            : points[l];
+        const timestamp = Date.parse(closest.last_changed);
+        label.textContent =
+            clock.format(timestamp) +
+                " · " +
+                (rate ? size(Number(closest.state), true) : closest.state + " %");
+        label.hidden = false;
+    };
+    const hide = (event) => {
+        const label = event.currentTarget.parentElement?.querySelector("output");
+        if (label)
+            label.hidden = true;
+    };
+    let move = true;
+    const path = rows
+        .map((r) => {
+        if (!Number.isFinite(Number(r.state))) {
+            move = true;
+            return "";
+        }
+        const cmd = move ? "M" : "L";
+        move = false;
+        return (cmd +
+            Math.max(0, (Date.parse(r.last_changed) - begin) / 36000 / hours) +
+            "," +
+            (98 - (88 * Number(r.state)) / (peak || 1)) +
+            (cmd === "M" ? "l0,0" : ""));
+    })
+        .join(" ");
+    return html `<figure>
+    <header>
+      <strong>${label}</strong
+      ><small
+        >${path ? peakLabel + " " + (rate ? size(peak, true) : peak + " %") : ""}</small
+      >
+    </header>
+    ${path ? html `<output hidden></output><svg @pointermove=${inspect} @pointerdown=${inspect} @pointerleave=${hide} @pointercancel=${hide} viewBox="0 0 100 100" preserveAspectRatio="none"><path d=${path} fill="none" stroke=${color} stroke-linecap="round" stroke-width="1.6" vector-effect="non-scaling-stroke" /></svg><small class="axis"><time>${clock.format(begin)}</time><time>${clock.format((begin + end) / 2)}</time><time>${clock.format(end)}</time></small>` : empty}
+  </figure>`;
+}
+const addCosts = (values) => values.length ? values.reduce((a, b) => a + b, 0) : null;
+const isoDay = (d) => d.toISOString().slice(0, 10);
+function summary(report, currency) {
+    const today = report.day, now = new Date(today + "T00:00:00Z");
+    const day = (n) => isoDay(new Date(+now - n * 86400000));
+    const month = (n) => isoDay(new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - n, 1))).slice(0, 7);
+    const daily = (report.daily ?? []).filter((r) => r[0] === currency && r[1] <= today);
+    const previous = (report.monthly ?? []).filter((r) => r[0] === currency && r[1] < month(0));
+    const current = daily.filter((r) => r[1].startsWith(month(0)));
+    const year = [
+        ...previous.filter((r) => r[1].startsWith(today.slice(0, 4))),
+        ...current,
+    ];
+    const sum = (rows) => addCosts(rows.map((r) => r[3]));
+    const span = (days) => sum(daily.filter((r) => r[1] >= day(days - 1)));
+    const service = (rows, key) => sum(rows.filter((r) => r[2] === key));
+    const last = previous.filter((r) => r[1] === month(1));
+    const yearComplete = !!report.daily && (!!report.monthly || now.getUTCMonth() === 0);
+    const days = new Set(daily.filter((r) => r[1] >= day(29)).map((r) => r[1]))
+        .size;
+    const complete = current.filter((r) => r[1] <= day(2));
+    const dayCount = new Set(complete.map((r) => r[1])).size;
+    const monthDays = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 0)).getUTCDate();
+    const closed = [1, 2, 3].map((n) => sum(previous.filter((r) => r[1] === month(n))));
+    const services = Array.from(new Set([...current, ...last, ...year].map((r) => r[2])))
+        .map((key) => ({
+        key,
+        current: service(current, key),
+        last: service(last, key),
+        year: yearComplete ? service(year, key) : null,
+    }))
+        .sort((a, b) => (b.current ?? 0) - (a.current ?? 0));
+    return {
+        current: sum(current),
+        last: sum(last),
+        year: yearComplete ? sum(year) : null,
+        average: days ? (span(30) ?? 0) / days : null,
+        estimate: dayCount >= 7 ? ((sum(complete) ?? 0) / dayCount) * monthDays : null,
+        annual: closed.every((n) => n != null)
+            ? closed.reduce((a, b) => a + (b ?? 0), 0) * 4
+            : null,
+        today: span(1),
+        yesterday: sum(daily.filter((r) => r[1] === day(1))),
+        week: span(7),
+        recent: span(30),
+        services,
+        latest: daily
+            .map((r) => r[1])
+            .sort()
+            .at(-1),
+        series: (n, monthly) => Array.from({ length: n }, (_, i) => {
+            const offset = n - 1 - i;
+            const key = monthly ? month(offset) : day(offset);
+            const rows = monthly
+                ? offset
+                    ? previous.filter((r) => r[1] === key)
+                    : current
+                : daily.filter((r) => r[1] === key);
+            return { key, value: sum(rows) };
+        }),
+    };
+}
+class OciBilling extends LitElement {
+    constructor() {
+        super(...arguments);
+        this.locale = "en";
+        this.accounts = [];
+        this.busy = false;
+        this.failure = false;
+        this.range = 30;
+        this.cooling = false;
+        this.started = false;
+    }
+    static { this.properties = {
+        host: { attribute: false },
+        locale: {},
+        accounts: { state: true },
+        busy: { state: true },
+        failure: { state: true },
+        range: { state: true },
+        cooling: { state: true },
+    }; }
+    static { this.styles = [
+        monitorStyle,
+        css `
+      article {
+        padding: 18px;
+      }
+      article > header {
+        margin-bottom: 6px;
+      }
+      h3 {
+        font-size: 15px;
+        margin: 18px 0 8px;
+      }
+      header h3 {
+        margin-inline-end: auto;
+      }
+      .cards {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1px;
+        background: var(--divider-color, #ddd);
+        padding: 1px;
+        overflow: hidden;
+      }
+      .cards > div {
+        background: var(--card-background-color, #fff);
+        padding: 13px;
+      }
+      .cards b {
+        font-size: clamp(15px, 2cqw, 22px);
+        letter-spacing: -0.02em;
+      }
+      .cards > div:first-child {
+        background: color-mix(
+          in srgb,
+          #1967d2 9%,
+          var(--card-background-color, #fff)
+        );
+        color: var(--primary-color, #1967d2);
+      }
+      .bars {
+        display: flex;
+        gap: 3px;
+        align-items: end;
+        height: 112px;
+        padding: 0 4px;
+        background: repeating-linear-gradient(
+          transparent 0 27px,
+          var(--divider-color, #ddd) 27px 28px
+        );
+      }
+      .bars div {
+        flex: 1;
+        min-width: 0;
+        background: #4285ef;
+        border-radius: 3px 3px 0 0;
+      }
+      .bars .negative {
+        background: #079777;
+      }
+      .bars .gap {
+        background: var(--divider-color, #bbb);
+      }
+      .scale {
+        display: flex;
+        justify-content: space-between;
+        margin: 5px 0;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        padding: 12px 0;
+      }
+      details {
+        border-top: 1px solid var(--divider-color, #ddd);
+        margin-top: 10px;
+      }
+      table td,
+      table td:nth-child(2),
+      table td:nth-child(3) {
+        color: inherit;
+      }
+      th {
+        font-weight: 500;
+        color: var(--secondary-text-color, #666);
+      }
+      td:first-child {
+        overflow-wrap: anywhere;
+        max-width: 38cqw;
+      }
+      td,
+      th {
+        padding: 8px 4px;
+      }
+      .warn {
+        color: var(--warning-color, #ba6500);
+        margin: 8px 0;
+      }
+      .meta {
+        display: block;
+        line-height: 1.7;
+      }
+      .plots {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 22px;
+      }
+      header button {
+        font-size: 13px;
+      }
+      progress {
+        height: 6px;
+      }
+      @container (max-width:680px) {
+        .cards {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .plots {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+        article {
+          padding: 10px;
+        }
+      }
+    `,
+    ]; }
+    t(en, zh) {
+        return this.locale === "zh-Hans" ? zh : en;
+    }
+    connectedCallback() {
+        super.connectedCallback();
+        this.timer = window.setInterval(() => {
+            if (!document.hidden &&
+                this.accounts.some((a) => a.next * 1000 < Date.now()))
+                void this.load(false);
+        }, 60000);
+    }
+    disconnectedCallback() {
+        super.disconnectedCallback();
+        window.clearInterval(this.timer);
+        window.clearTimeout(this.release);
+        this.cooling = false;
+    }
+    updated() {
+        if (!this.started && this.host?.user?.is_admin) {
+            this.started = true;
+            void this.load(false);
+        }
+    }
+    async load(refresh) {
+        if (this.busy || !this.host?.user?.is_admin || (refresh && this.cooling))
+            return;
+        this.busy = true;
+        this.failure = false;
+        try {
+            this.accounts = await this.host.callApi("POST", "oraclecloud/billing", { refresh });
+            const wait = Math.min(60000, Math.max(0, ...this.accounts.map((a) => (a.checked + 60) * 1000 - Date.now())));
+            window.clearTimeout(this.release);
+            this.cooling = wait > 0;
+            if (wait)
+                this.release = window.setTimeout(() => (this.cooling = false), wait);
+        }
+        catch {
+            this.failure = true;
+        }
+        finally {
+            this.busy = false;
+        }
+    }
+    cell(label, v) {
+        return html `<div><small>${label}</small><b>${v}</b></div>`;
+    }
+    number(n) {
+        return n == null
+            ? "—"
+            : n.toLocaleString(this.locale, {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: Math.abs(n) < 0.01 && n !== 0 ? 6 : 2,
+            });
+    }
+    plot(rows, label) {
+        const peak = Math.max(0, ...rows.map((r) => Math.abs(r.value ?? 0)));
+        return html `<div>
+      <h3>${label}</h3>
+      ${rows.some((r) => r.value != null)
+            ? html `<div class="bars">
+                ${rows.map(({ key, value }) => html `<div title=${key + " · " + this.number(value)} class=${value == null ? "gap" : value < 0 ? "negative" : ""} style=${"height:" + Math.max(2, (Math.abs(value ?? 0) * 100) / (peak || 1)) + "%"}></div>`)}
+              </div>
+              <small class="scale"
+                >${rows[0].key}<b
+                  >${this.t("Peak |amount|", "峰值（绝对值）")}
+                  ${this.number(peak)}</b
+                >${rows.at(-1)?.key}</small
+              >
+              <details>
+                <summary>${this.t("Period details", "逐期明细")}</summary>
+                <table>
+                  ${[...rows].reverse().map((r) => html `<tr>
+                        <td>${r.key}</td>
+                        <td>${this.number(r.value)}</td>
+                      </tr>`)}
+                </table>
+              </details>`
+            : html `<small>${this.t("No records", "暂无记录")}</small>`}
+    </div>`;
+    }
+    costs(r, currency) {
+        const s = summary(r, currency), t = this.t.bind(this), num = this.number.bind(this);
+        const resources = (r.resources ?? [])
+            .filter((x) => x[0] === currency)
+            .sort((a, b) => b[2] - a[2]);
+        return html `<header>
+        <h3>${currency || t("Currency unavailable", "币种未返回")} · UTC</h3>
+        <small
+          >${t("Latest daily record", "最新日记录")} ${s.latest ?? "—"}</small
+        >
+      </header>
+      <aside class="cards">
+        ${[
+            [t("Month to date", "本月累计"), s.current],
+            [t("Last month", "上月费用"), s.last],
+            [t("Year to date", "本年累计"), s.year],
+            [t("Last 30 days", "近 30 天"), s.recent],
+            [t("Today", "今日已入账"), s.today],
+            [t("Yesterday", "昨日费用"), s.yesterday],
+            [t("Last 7 days", "近 7 天"), s.week],
+            [
+                t("Average per reported day · 30 days", "近 30 天有记录日均"),
+                s.average,
+            ],
+        ].map(([label, v]) => this.cell(String(label), num(v)))}
+      </aside>
+      <small class="meta"
+        >${t("Month estimate", "本月估算")} ${num(s.estimate)} ·
+        ${t("Annualized", "年化估算")} ${num(s.annual)}</small
+      >
+      <small class="meta"
+        >${t("Month: average of at least 7 reported days excluding today and yesterday × calendar days. Annualized: last 3 closed months × 4.", "月估算按至少 7 个有记录日的日均费用乘本月天数，不含今天和昨天。年化按前三个完整月份的合计乘 4。")}</small
+      >
+      <header>
+        <h3>${t("Cost history", "费用趋势")}</h3>
+        ${[7, 30, 60].map((n) => html `<button aria-pressed=${n === this.range} @click=${() => (this.range = n)}>${n}${t(" days", " 天")}</button>`)}
+      </header>
+      <div class="plots">
+        ${this.plot(s.series(this.range, false), t("Daily", "每日费用"))}${this.plot(s.series(12, true), t("Monthly · 12 months", "近 12 个月"))}
+      </div>
+      <small
+        >${t("Blue: charges · Green: negative amounts · Grey: no record", "蓝色为支出，绿色为负金额，灰色为缺少记录")}</small
+      >
+      <h3>${t("Services", "服务费用")}</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>${t("Service", "服务")}</th>
+            <th>${t("This month", "本月")}</th>
+            <th>${t("Last month", "上月")}</th>
+            <th>${t("This year", "本年")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${s.services.map((row) => html `<tr>
+                <td>${row.key || t("Other", "其他")}</td>
+                <td>${num(row.current)}</td>
+                <td>${num(row.last)}</td>
+                <td>${num(row.year)}</td>
+              </tr>`)}
+        </tbody>
+      </table>
+      <h3>${t("Instance attribution · this month", "实例费用归属 · 本月")}</h3>
+      ${resources.length
+            ? html `<table>
+              ${resources.map(([, name, v]) => html `<tr>
+                    <td>${name || t("Unassigned", "未归属")}</td>
+                    <td>${num(v)}</td>
+                  </tr>`)}
+            </table>`
+            : t("No matching records", "暂无匹配记录")}
+      <small class="meta"
+        >${t("Only exact current instance IDs are matched. Storage and shared charges can remain unassigned.", "仅匹配当前实例的资源 ID。独立存储、共享费用及其他未匹配项目计入未归属。")}</small
+      >`;
+    }
+    budget(b) {
+        const t = this.t.bind(this), num = this.number.bind(this);
+        const pct = b.amount && b.amount > 0 && b.actual != null
+            ? (100 * b.actual) / b.amount
+            : null;
+        return html `<h3>
+        ${b.name} · ${b.cycle === "MONTHLY" ? t("Monthly", "按月") : b.cycle}
+      </h3>
+      <aside class="cards">
+        ${this.cell(t("Budget", "预算"), num(b.amount))}${this.cell(t("Actual", "实际支出"), num(b.actual))}${this.cell(t("Forecast", "预计支出"), num(b.forecast))}${this.cell(t("Remaining", "剩余预算"), num(b.amount != null && b.actual != null ? b.amount - b.actual : null))}
+      </aside>
+      ${pct != null ? html `<b>${num(pct)}%</b><progress max="100" value=${pct}></progress>` : ""}
+      ${b.amount != null && Math.max(b.actual ?? 0, b.forecast ?? 0) > b.amount ? html `<div class="warn">${t("Actual or forecast exceeds budget", "实际或预计支出已超过预算")}</div>` : ""}
+      ${b.rules.map(([type, unit, n]) => html `<small class="meta">${type === "FORECAST" ? t("Forecast alert", "预测告警") : t("Actual alert", "实际支出告警")} · ${n}${unit === "PERCENTAGE" ? "%" : ""}</small>`)}
+      ${b.error ? t("Could not read alert rules", "无法读取告警规则") : ""}`;
+    }
+    account(a) {
+        const t = this.t.bind(this), r = a.report, i = a.inventory;
+        const currencies = [
+            ...new Set([...(r.daily ?? []), ...(r.monthly ?? []), ...(r.resources ?? [])].map((row) => row[0])),
+        ];
+        const stamp = (v) => new Date(v * 1000).toLocaleString(this.locale, {
+            timeZone: "UTC",
+            hourCycle: "h23",
+        });
+        const status = {
+            denied: t("Permission denied", "读取权限不足"),
+            scope: t("Check permissions or scope", "请检查权限和查询范围"),
+            auth: t("Authentication failed", "身份验证失败"),
+            limit: t("Rate limited", "请求限流"),
+            query: t("Query rejected", "查询参数被拒绝"),
+            failed: t("Request failed", "请求失败"),
+        };
+        const titles = {
+            daily: t("Daily costs", "每日费用"),
+            monthly: t("Monthly costs", "历史月份"),
+            resources: t("Resources", "实例归属"),
+            usage: t("Usage", "用量"),
+            budgets: t("Budgets", "预算"),
+            cost: t("Costs", "费用"),
+        };
+        const outdated = r.day !== new Date().toISOString().slice(0, 10);
+        const outbound = (r.usage ?? []).filter(([, sku]) => /outbound|egress|data transfer out/i.test(sku));
+        return html `<article>
+      <header>
+        <strong>${a.name}</strong
+        ><small>${t("Tenancy costs", "租户费用")} · ${r.day} UTC</small>
+      </header>
+      <small class="meta"
+        >${t("Reported charges can lag by 48 hours. Totals cover available records only and are not invoices.", "费用可能延迟 48 小时。合计仅含已返回记录，最终金额以发票为准。")}</small
+      >
+      ${outdated ? html `<div class="warn">${t("Snapshot date (UTC). Relative dates refer to", "当前为历史快照，今日、昨日等均以以下 UTC 日期为准")} ${r.day}</div>` : ""}
+      ${Object.entries(a.stale ?? {}).map(([k, v]) => html `<div class="warn">${titles[k]} · ${t("Showing cached results from", "正在显示上次成功的数据")} ${stamp(v)} UTC</div>`)}
+      ${Object.entries(r.errors).map(([k, v]) => html `<div class="warn">${titles[k]} · ${status[v]} ${["denied", "scope"].includes(v) && k !== "budgets" ? "(read usage-report in tenancy)" : ""}</div>`)}
+      ${currencies.length ? currencies.map((c) => this.costs(r, c)) : html `<p>${t("No cost records available. Missing data does not mean zero charges.", "暂无费用记录。缺少数据不代表费用为零。")}</p>`}
+      <h3>
+        ${t("Resource inventory · configured compartment", "资源配置 · 当前区间")}
+      </h3>
+      ${i ? html `<aside class="cards">${this.cell(t("AMD E series", "AMD E 系列"), String(i.amd))}${this.cell("ARM", String(i.arm))}${this.cell("ARM OCPU", String(i.cores))}${this.cell(t("ARM memory", "ARM 内存"), i.ram + " GB")}${this.cell(t("Boot volumes", "系统盘合计"), i.boot == null ? "—" : i.boot + " GB")}${this.cell(t("Block volumes", "数据盘合计"), i.block == null ? "—" : i.block + " GB")}${this.cell(t("A1 remaining OCPU", "A1 剩余 OCPU"), String(i.core ?? "—"))}${this.cell(t("A1 remaining RAM", "A1 剩余内存"), i.memory == null ? "—" : i.memory + " GB")}</aside>` : t("Waiting for instances", "等待实例数据")}
+      <small class="meta"
+        >${t("Allocated capacity is not a free-tier allowance.", "A1 剩余量按服务限额减去已发现的分配量估算，不代表免费额度。")}</small
+      >
+      <h3>
+        ${t("Outbound transfer · matching SKUs", "出站传输 · 匹配的计量项")}
+      </h3>
+      ${outbound.length
+            ? html `<table>
+              ${outbound.map(([, sku, unit, n]) => html `<tr>
+                    <td>${sku}</td>
+                    <td>${this.number(n)} ${unit}</td>
+                  </tr>`)}
+            </table>`
+            : html `<small
+              >${t("No outbound SKU identified", "未识别到出站计量项")}</small
+            >`}
+      <details>
+        <summary>
+          ${t("Metered usage · this month", "本月计量用量")}
+          (${r.usage?.length ?? 0})
+        </summary>
+        <small
+          >${t("Includes outbound traffic only when OCI reports a transfer SKU.", "出站流量以 OCI 返回的传输计费项为准。")}</small
+        >
+        <table>
+          <thead>
+            <tr>
+              <th>${t("Service", "服务")}</th>
+              <th>SKU</th>
+              <th>${t("Quantity", "用量")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${r.usage?.map(([service, sku, unit, n]) => html `<tr>
+                  <td>${service}</td>
+                  <td>${sku}</td>
+                  <td>${this.number(n)} ${unit}</td>
+                </tr>`)}
+          </tbody>
+        </table>
+      </details>
+      <h3>${t("Budgets and alerts", "预算与告警")}</h3>
+      ${r.budgets?.length ? r.budgets.map((b) => this.budget(b)) : r.errors.budgets ? "" : t("No budgets configured. Cost queries are independent.", "暂无预算，不影响费用查询。")}
+      <small class="meta"
+        >${t("Checked", "上次检查")} ${stamp(a.checked)} UTC ·
+        ${t("Next check from", "预计下次检查")} ${stamp(a.next)} UTC</small
+      >
+      <a
+        href="https://cloud.oracle.com/usage/cost-analysis"
+        target="_blank"
+        rel="noopener"
+        >${t("OCI Cost Analysis", "OCI 成本分析")} ↗</a
+      >
+    </article>`;
+    }
+    render() {
+        const t = this.t.bind(this);
+        if (!this.host?.user?.is_admin)
+            return html `<article>
+        ${t("An HA administrator is required to view account costs.", "账户费用仅限 Home Assistant 管理员查看。")}
+      </article>`;
+        return html `<header>
+        <strong>${t("Cost monitoring", "费用监控")}</strong
+        ><button
+          ?disabled=${this.busy || this.cooling}
+          @click=${() => this.load(true)}
+        >
+          ${this.busy ? t("Loading…", "查询中…") : this.cooling ? t("Recently checked", "刚刚检查过") : t("Refresh billing", "刷新账单")}
+        </button>
+      </header>
+      <div role="status">
+        ${this.failure ? t("Billing request failed. Check integration status.", "账单刷新失败，页面如有数值则为上次查询结果。") : !this.busy && !this.accounts.length ? t("No loaded accounts", "暂无已加载账户") : ""}
+      </div>
+      ${this.accounts.map((a) => this.account(a))}`;
+    }
+}
+customElements.define("oci-billing", OciBilling);
+function groups(h) {
+    const result = new Map();
+    for (const [id, r] of Object.entries(h.entities ?? {})) {
+        if (r.platform !== "oraclecloud" || !r.device_id)
+            continue;
+        const e = h.states[id], k = e?.attributes.oci_key;
+        if (!k)
+            continue;
+        const g = result.get(r.device_id) ?? Object.create(null);
+        g[k] = e;
+        result.set(r.device_id, g);
+    }
+    return result;
+}
+const valid = (s) => s && !["unknown", "unavailable"].includes(s);
+const value = (e) => valid(e?.state)
+    ? [e?.state, e?.attributes.unit_of_measurement].filter(Boolean).join(" ")
+    : "—";
+const trends = ["cpu_utilization", "network_bytes_out", "network_bytes_in"];
+class OciMonitor extends LitElement {
+    constructor() {
+        super(...arguments);
+        this.locale = "en";
+        this.selected = sessionStorage.getItem("oci.device") || "";
+        this.older = {};
+        this.oldKey = "";
+        this.archives = new Map();
+        this.serial = 0;
+        this.lastFetch = 0;
+        this.loaded = "";
+        this.cost = false;
+        this.hours = [1, 6, 12, 24].includes(Number(sessionStorage.getItem("oci.hours")))
+            ? Number(sessionStorage.getItem("oci.hours"))
+            : 6;
+        this.history = {};
+        this.message = "";
+        this.busy = false;
+        this.query = "";
+        this.start = 0;
+        this.historyError = false;
+        this.resume = () => {
+            if (!document.hidden && !this.cost) {
+                this.query = "";
+                this.requestUpdate();
+            }
+        };
+        this.totals = trafficSummary();
+    }
+    static { this.properties = {
+        locale: {},
+        host: { attribute: false },
+        selected: { state: true },
+        older: { state: true },
+        cost: { type: Boolean },
+        hours: { state: true },
+        history: { state: true },
+        message: { state: true },
+        busy: { state: true },
+    }; }
+    static { this.styles = monitorStyle; }
+    t(en, zh, de) {
+        const lang = this.locale || "en";
+        return lang.startsWith("zh") ? zh : lang.startsWith("de") ? de : en;
+    }
+    connectedCallback() {
+        super.connectedCallback();
+        document.addEventListener("visibilitychange", this.resume);
+        this.timer = window.setInterval(this.resume, 60000);
+    }
+    disconnectedCallback() {
+        super.disconnectedCallback();
+        window.clearInterval(this.timer);
+        document.removeEventListener("visibilitychange", this.resume);
+        this.query = "";
+        this.oldKey = "";
+        this.serial++;
+    }
+    devices() {
+        const entries = [...groups(this.host)].filter(([, g]) => this.cost
+            ? g.budget_actual || g.budget_forecast || g.used_arm_ocpu
+            : g.instance_state || g.cpu_utilization || g.public_ip);
+        return entries.sort(([a], [b]) => this.name(a).localeCompare(this.name(b)));
+    }
+    name(id) {
+        const d = this.host.devices?.[id];
+        return d?.name_by_user || d?.name || id;
+    }
+    current() {
+        const a = this.devices();
+        return a.find(([id]) => id === this.selected) ?? a[0];
+    }
+    range() {
+        return periods(Date.now(), this.host.config?.time_zone ||
+            Intl.DateTimeFormat().resolvedOptions().timeZone);
+    }
+    async load(ids, start, end) {
+        const path = "history/period/" +
+            new Date(start).toISOString() +
+            "?minimal_response&no_attributes&end_time=" +
+            encodeURIComponent(new Date(end).toISOString()) +
+            "&filter_entity_id=" +
+            encodeURIComponent(ids.join(","));
+        const rows = await this.host.callApi("GET", path);
+        return Object.fromEntries(rows.filter((r) => r.length).map((r) => [r[0].entity_id, r]));
+    }
+    updated() {
+        if (!this.host || document.hidden)
+            return;
+        const g = this.cost ? undefined : this.current()?.[1];
+        const keys = [
+            ...trends,
+            "disk_bytes_read",
+            "disk_bytes_written",
+            "memory_utilization",
+        ];
+        const ids = keys
+            .map((k) => g?.[k]?.entity_id)
+            .filter((id) => !!id);
+        const q = ids.join(",");
+        if (this.query === q)
+            return;
+        this.query = q;
+        const serial = ++this.serial;
+        if (!ids.length)
+            return;
+        const now = Date.now();
+        if (this.loaded !== q) {
+            this.start = now;
+            this.historyError = false;
+        }
+        const net = trends
+            .slice(1)
+            .map((k) => g?.[k]?.entity_id)
+            .filter((id) => !!id);
+        const first = this.range()[3][0], oldKey = first + ":" + Math.floor(now / 3600000) + ":" + net.join(",");
+        if (this.oldKey !== oldKey && net.length) {
+            this.older = this.archives.get(oldKey) ?? {};
+            this.oldKey = oldKey;
+            if (!this.archives.has(oldKey))
+                this.load(net, first - 900000, now - 23 * 3600000)
+                    .then((data) => {
+                    if (this.oldKey === oldKey) {
+                        this.older = data;
+                        if (this.archives.size >= 3)
+                            this.archives.delete(this.archives.keys().next().value);
+                        this.archives.set(oldKey, data);
+                    }
+                })
+                    .catch(() => {
+                    if (this.oldKey === oldKey)
+                        this.oldKey = "";
+                });
+        }
+        const cutoff = now - 24 * 3600000 - 900000;
+        const incremental = this.loaded === q && this.lastFetch > now - 900000;
+        const since = incremental ? this.lastFetch - 300000 : cutoff;
+        this.load(ids, since, now)
+            .then((data) => {
+            if (serial !== this.serial)
+                return;
+            if (incremental)
+                for (const id of ids) {
+                    const past = (this.history[id] ?? []).filter((r) => Date.parse(r.last_changed) >= cutoff);
+                    const recent = (data[id] ?? []).filter((r) => Date.parse(r.last_changed) >
+                        Math.max(since, Date.parse(past.at(-1)?.last_changed ?? "") || 0));
+                    data[id] = past.concat(recent);
+                }
+            this.start = now;
+            this.historyError = false;
+            this.history = data;
+            this.loaded = q;
+            this.lastFetch = now;
+        })
+            .catch(() => {
+            if (serial === this.serial) {
+                this.historyError = true;
+                this.requestUpdate();
+            }
+        });
+    }
+    speed(e) {
+        if (!e)
+            return "—";
+        const rows = this.history[e.entity_id] ?? [];
+        const last = rates(rows.slice(-2)).at(-1);
+        return last && Date.now() - Date.parse(last.last_changed) < 900000
+            ? size(Number(last.state), true)
+            : "—";
+    }
+    traffic(g) {
+        const t = this.t.bind(this);
+        const sums = this.totals(trends.slice(1).map((k) => g[k]?.entity_id ?? ""), this.history, this.older, this.host.config?.time_zone ||
+            Intl.DateTimeFormat().resolvedOptions().timeZone);
+        return html `<table>
+        <thead>
+          <tr>
+            <th>${t("Traffic", "流量统计", "Verkehr")}</th>
+            <th>${t("Upload", "上传", "Upload")}</th>
+            <th>${t("Download", "下载", "Download")}</th>
+            <th>${t("Total", "合计", "Gesamt")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${[
+            t("Today", "今日", "Heute"),
+            t("Yesterday", "昨日", "Gestern"),
+            t("This month", "本月", "Dieser Monat"),
+            t("Last month", "上月", "Vormonat"),
+        ].map((l, i) => {
+            const [a, b] = sums.map((x) => x[i]);
+            return html `<tr>
+              <td>${l}${a.partial || b.partial ? " *" : ""}</td>
+              <td>${size(a.sum)}</td>
+              <td>${size(b.sum)}</td>
+              <td>${size(a.sum + b.sum)}</td>
+            </tr>`;
+        })}
+        </tbody>
+      </table>
+      <small
+        >${t("HA history estimates · * incomplete · — unavailable", "按 HA 历史记录估算 · * 记录不完整 · — 暂无数据", "HA-Schätzung · * unvollständig · — keine Daten")}</small
+      >`;
+    }
+    async copy(ip) {
+        try {
+            await navigator.clipboard.writeText(ip);
+            this.message = this.t("Copied", "已复制", "Kopiert");
+        }
+        catch {
+            window.prompt(this.t("Copy public IP", "复制公网 IP", "Öffentliche IP kopieren"), ip);
+        }
+    }
+    async run(e, label, name) {
+        if (this.busy || !window.confirm(label + " · " + name + "?"))
+            return;
+        this.busy = true;
+        this.message = "";
+        try {
+            await this.host.callService("button", "press", {
+                entity_id: e.entity_id,
+            });
+            this.message =
+                name +
+                    " · " +
+                    label +
+                    " · " +
+                    this.t("Request sent", "请求已发送", "Anfrage gesendet");
+        }
+        catch {
+            this.message = this.t("Action failed", "操作失败", "Aktion fehlgeschlagen");
+        }
+        finally {
+            this.busy = false;
+        }
+    }
+    chart(e, label, color) {
+        return trendChart(e ? (this.history[e.entity_id] ?? []) : [], !!e?.attributes.oci_key?.startsWith("network_bytes"), label, color, this.start, this.hours, this.host.config?.time_zone, this.locale, this.t("Peak", "峰值", "Spitze"), this.t("No history", "暂无历史记录", "Kein Verlauf"));
+    }
+    render() {
+        if (!this.host)
+            return html ``;
+        if (this.cost)
+            return html `<oci-billing
+        .host=${this.host}
+        .locale=${this.locale}
+      ></oci-billing>`;
+        const t = this.t.bind(this);
+        const all = this.devices();
+        const items = this.cost || !all.length ? all : [this.current()];
+        const cell = (label, v) => html `<div><small>${label}</small><b>${v}</b></div>`;
+        const fmt = (s) => s && Number.isFinite(Date.parse(s))
+            ? new Date(s).toLocaleString(this.locale, {
+                timeZone: this.host.config?.time_zone,
+                hourCycle: "h23",
+            })
+            : "—";
+        return html `${!this.cost && all.length > 1
+            ? html `<nav class="hosts">
+              ${all.map(([id, g]) => html `<button
+                    aria-pressed=${id === items[0][0]}
+                    @click=${() => {
+                this.selected = id;
+                sessionStorage.setItem("oci.device", id);
+                this.message = "";
+            }}
+                  >
+                    <i
+                      class=${(g.instance_state?.state ?? g.cpu_utilization?.attributes.oci_lifecycle) === "RUNNING" ? "live" : ""}
+                    ></i
+                    >${this.name(id)}
+                  </button>`)}
+            </nav>`
+            : ""}
+      <div role="status">${this.message}</div>
+      ${this.historyError ? html `<small>${t("History refresh failed. Any charts shown use previous records.", "历史刷新失败，如有曲线则来自上次记录，稍后自动重试。", "Verlauf nicht aktuell")}</small>` : ""}
+      ${!items.length
+            ? t("No matching entities. Check integration settings and enabled sensors.", "暂无对应实体，请检查集成配置及传感器是否已启用。", "Keine passenden Entitäten. Sensoren und Einstellungen prüfen.")
+            : items.map(([id, g]) => {
+                const d = this.host.devices?.[id], name = d?.name_by_user || d?.name || "OCI";
+                const s = g.instance_state, status = s?.state ??
+                    (g.cpu_utilization ?? g.public_ip).attributes.oci_lifecycle, running = status === "RUNNING", attr = (s ?? g.cpu_utilization ?? g.public_ip).attributes;
+                const mem = g.memory_utilization;
+                const capacity = attr.oci_memory;
+                const percent = Number(mem?.state);
+                const gb = (n) => Number.isFinite(n) ? Number(n.toFixed(2)) + " GB" : "—";
+                const memory = t("Memory", "内存", "Speicher");
+                const labels = [
+                    "CPU",
+                    t("Upload", "上传", "Upload"),
+                    t("Download", "下载", "Download"),
+                    t("Disk read", "磁盘读取", "Lesen"),
+                    t("Disk write", "磁盘写入", "Schreiben"),
+                ];
+                const action = (k, l, ok) => html `<button
+                  ?disabled=${this.busy || !ok || !g[k] || g[k].state === "unavailable"}
+                  @click=${() => this.run(g[k], l, name)}
+                >
+                  ${l}
+                </button>`;
+                const known = capacity && Number.isFinite(percent);
+                const disk = valid(g.disk_utilization?.state) &&
+                    Number.isFinite(Number(g.disk_utilization.state));
+                const boot = attr.oci_boot_size_gb;
+                return html `<article class="instance">
+                <header>
+                  <strong>${name}</strong>${attr.region}<span
+                    class=${running ? "on" : ""}
+                    >${running ? t("Running", "运行中", "Läuft") : status === "STOPPED" ? t("Stopped", "已停止", "Gestoppt") : (status ?? "—")}</span
+                  >
+
+                  <nav class="controls">
+                    ${action("start", t("Start", "启动", "Start"), status === "STOPPED")}${action("stop", t("Stop", "关机", "Stoppen"), running)}${action("reboot", t("Soft reboot", "正常重启", "Neustart"), running)}
+                  </nav>
+                </header>
+                <section class="facts">
+                  ${cell(t("Shape", "机型", "Form"), attr.shape || value(g.shape))}
+                  ${cell(t("Availability domain", "可用性域", "Verfügbarkeitsdomäne"), attr.availability_domain || value(g.availability_domain))}
+                  ${cell(t("Public IP", "公网 IP", "Öffentliche IP"), value(g.public_ip))}
+                  ${cell(t("OS image", "系统镜像", "Systemabbild"), attr.oci_os || t("Unknown", "未获取", "Unbekannt"))}
+                  ${cell("OCPU", String(attr.oci_ocpus ?? "—"))}
+                  ${cell(t("Private IP", "内网 IP", "Private IP"), value(g.private_ip))}
+                  ${cell(t("Created", "创建时间", "Erstellt"), fmt(g.time_created?.state))}
+                  ${cell(t("State updated", "状态更新", "Aktualisiert"), fmt((s ?? g.cpu_utilization ?? g.public_ip).last_updated))}
+                  ${cell(t("Load · 1 min", "1 分钟负载", "Last · 1 min"), String(attr.oci_load ?? value(g.load_average)))}
+                </section>
+                <aside class="memory">
+                  <div>
+                    ${cell(t("Memory usage", "内存使用率", "Speicherbelegung"), value(mem))}${Number.isFinite(percent) ? html `<progress max="100" value=${percent}></progress>` : ""}
+                  </div>
+                  ${cell(t("Total memory", "总内存", "Gesamtspeicher"), capacity ? gb(capacity) : value(g.memory_total))}
+                  ${cell(t("Used memory", "已用内存", "Belegt"), known ? gb((capacity * percent) / 100) : value(g.memory_used))}
+                  ${cell(t("Free (est.)", "可用内存（估算）", "Frei (geschätzt)"), known ? gb(capacity * (1 - percent / 100)) : value(g.memory_free))}
+                  <div class=${disk || boot ? "" : "missing"}>
+                    ${cell(disk ? t("Disk usage", "磁盘使用率", "Plattenbelegung") : t("Boot volume size", "系统盘容量", "Boot-Volume-Größe"), disk ? value(g.disk_utilization) : boot ? gb(boot) : t("No data", "暂无数据", "Keine Daten"))}
+                  </div>
+                </aside>
+                <aside class="metrics">
+                  ${[...trends, "disk_bytes_read", "disk_bytes_written"].map((k, i) => html `<div style=${i === 1 ? "color:#0b977d" : i === 2 ? "color:#4285ef" : ""}>${cell(labels[i], i ? (running ? this.speed(g[k]) : "—") : value(g[k]))}${!i && valid(g[k]?.state) ? html `<progress max="100" value=${g[k].state}></progress>` : ""}</div>`)}
+                </aside>
+                <header class="history">
+                  <strong>${t("History", "历史趋势", "Verlauf")}</strong>${[
+                    1, 6, 12, 24,
+                ].map((n) => html `<button
+                        aria-pressed=${n === this.hours}
+                        @click=${() => {
+                    this.hours = n;
+                    sessionStorage.setItem("oci.hours", String(n));
+                }}
+                      >
+                        ${n} ${t("h", "小时", "Std.")}
+                      </button>`)}
+                </header>
+                <footer>
+                  ${this.chart(mem, memory, "#9564db")}${trends.map((k, i) => this.chart(g[k], labels[i], i === 1 ? "#0b977d" : "#4285ef"))}
+                </footer>
+                ${this.traffic(g)}
+                <nav>
+                  <button
+                    ?disabled=${!valid(g.public_ip?.state)}
+                    @click=${() => this.copy(g.public_ip.state)}
+                  >
+                    ${t("Copy public IP", "复制公网 IP", "Öffentliche IP kopieren")}
+                  </button>
+                  <a
+                    href="https://cloud.oracle.com/compute/instances"
+                    target="_blank"
+                    rel="noopener"
+                    >${t("Oracle Cloud Console", "Oracle Cloud 控制台", "Oracle Cloud Konsole")}
+                    ↗</a
+                  >
+                </nav>
+              </article>`;
+            })}`;
+    }
+}
+customElements.define("oci-monitor", OciMonitor);
+let HaIntegrationPanel = class HaIntegrationPanel extends HaPanelBase {
+    constructor() {
+        super(...arguments);
+        this._stdSection = "status";
+        this.language = localStorage.getItem("oraclecloud.panel.language") === "zh-Hans"
+            ? "zh-Hans"
+            : "en";
+        this._handleRefresh = () => {
+            this.getOverviewCallbacks().onReload();
+            this.requestUpdate();
+        };
+    }
+    static { this.styles = [...HaPanelBase.baseStyles, haStandardPanelStyles]; }
+    get isGerman() {
+        return false;
+    }
+    get topBarActions() {
+        return html `<select
+      aria-label="Panel language / 面板语言"
+      style="color:var(--primary-text-color);background:var(--card-background-color);border:1px solid var(--divider-color);border-radius:8px;padding:6px"
+      @change=${(event) => {
+            localStorage.setItem("oraclecloud.panel.language", event.target.value);
+            window.location.reload();
+        }}
+    >
+      <option value="en" ?selected=${this.language === "en"}>English</option>
+      <option value="zh-Hans" ?selected=${this.language === "zh-Hans"}>
+        简体中文
+      </option>
+    </select>`;
+    }
+    updated(changed) {
+        super.updated(changed);
+        if (this.language === "zh-Hans")
+            queueMicrotask(() => localize(this.renderRoot));
+    }
+    getDomainTabs() {
+        const zh = this.language === "zh-Hans";
+        const language = this.language;
+        const view = (cost) => html `<oci-monitor
+        .host=${this.hass}
+        .locale=${language}
+        .cost=${cost}
+      ></oci-monitor>`;
+        return [
+            {
+                id: "custom",
+                label: zh ? "详情" : "Details",
+                icon: html `<ha-icon icon="mdi:star-outline"></ha-icon>`,
+                render: () => this.renderCustomSection(),
+            },
+            {
+                id: "instances",
+                label: zh ? "实例" : "Instances",
+                icon: html `<ha-icon icon="mdi:monitor-dashboard"></ha-icon>`,
+                render: () => view(false),
+            },
+            {
+                id: "costs",
+                label: zh ? "费用" : "Costs",
+                icon: html `<ha-icon icon="mdi:cash-multiple"></ha-icon>`,
+                render: () => view(true),
+            },
+        ];
+    }
+    get repoMeta() {
+        return repoMeta;
+    }
+    renderCustomSection() {
+        return renderCustomView(repoMeta, {
+            hass: this.hass,
+            activeSection: this._stdSection,
+            onSectionChange: (sec) => {
+                this._stdSection = sec;
+            },
+            onRefresh: this._handleRefresh,
+            loading: this._overview.loading,
+            error: this._overview.error,
+        });
+    }
+};
+__decorate([
+    state()
+], HaIntegrationPanel.prototype, "_stdSection", void 0);
+HaIntegrationPanel = __decorate([
+    customElement("oraclecloud-panel")
+], HaIntegrationPanel);
+{ HaIntegrationPanel };
+
+return HaIntegrationPanel})();export {ociPanelClass as HaIntegrationPanel};
