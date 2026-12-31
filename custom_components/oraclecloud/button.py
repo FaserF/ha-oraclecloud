@@ -103,6 +103,11 @@ class OCIButton(CoordinatorEntity[OCIUpdateCoordinator], ButtonEntity):
             configuration_url=f"https://cloud.oracle.com/compute/instances/{instance_id}/details?region={coordinator.config['region']}",
         )
 
+    @property
+    def extra_state_attributes(self) -> dict[str, str]:
+        """Expose the action independently of the entity ID."""
+        return {"oci_key": self.entity_description.key}
+
     async def async_press(self) -> None:
         """Handle the button press."""
         action = ""

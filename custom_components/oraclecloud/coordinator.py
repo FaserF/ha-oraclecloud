@@ -29,6 +29,7 @@ try:
 except ImportError:  # HA < 2026.12
     UpdateFailedUnreachable = UpdateFailed  # type: ignore[misc,assignment]
 
+from .boot_volume import BootVolumeSizes
 from .const import (
     CONF_COMPARTMENT,
     CONF_FINGERPRINT,
@@ -73,6 +74,7 @@ class OCIUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.compute_client: oci.core.ComputeClient | None = None
         self.monitoring_client: oci.monitoring.MonitoringClient | None = None
         self.network_client: oci.core.VirtualNetworkClient | None = None
+        self.boot_sizes = BootVolumeSizes()
         self.image_cache: dict[str, dict[str, str]] = {}
         self.budget_client: oci.budget.BudgetClient | None = None
         self.limits_client: oci.limits.LimitsClient | None = None
@@ -180,14 +182,16 @@ class OCIUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
             os_name = None
             os_version = None
-            if hasattr(instance.source_details, "image_id"):
-                image_id = instance.source_details.image_id
+            image_id = getattr(instance.source_details, "image_id", None) or getattr(
+                instance, "image_id", None
+            )
+            if image_id:
                 if image_id not in self.image_cache:
                     try:
                         image = self.compute_client.get_image(image_id).data
                         self.image_cache[image_id] = {
-                            "os_name": image.os_name,
-                            "os_version": image.os_version,
+                            "os_name": image.operating_system,
+                            "os_version": image.operating_system_version,
                         }
                     except Exception as err:
                         LOGGER.debug("Could not fetch OCI image %s: %s", image_id, err)
@@ -276,6 +280,9 @@ class OCIUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 "cpu_utilization": metrics_res.get("cpu"),
                 "memory_utilization": metrics_res.get("mem"),
                 "disk_utilization": metrics_res.get("disk"),
+                "boot_size_gb": self.boot_sizes.get(
+                    self.compute_client, self.blockstorage_client, instance
+                ),
                 "network_bytes_in": metrics_res.get("net_in"),
                 "network_bytes_out": metrics_res.get("net_out"),
                 "disk_bytes_read": metrics_res.get("disk_read_bytes"),

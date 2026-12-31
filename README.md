@@ -65,6 +65,49 @@ Homeassistant Integration to interact with Oracle Cloud and manage VMs
 | `sentinel_issues_opt_in` | `config:privacy` | `string/auto` | Optional: Share redacted error & diagnostic reports via HA Sentinel |
 | `sentinel_analytics_opt_in` | `config:privacy` | `string/auto` | Optional: Share anonymous usage counters via HA Sentinel |
 
+## Instance and cost monitoring
+
+Open the Oracle Cloud Infrastructure panel. Choose **English** (default) or
+**简体中文** in the top bar. The browser remembers the panel language locally.
+Existing Home Assistant entity names and IDs stay unchanged.
+
+### Instance monitoring
+
+Select a host to see its configuration, memory, CPU and I/O history. Start,
+stop and soft reboot use the existing button entities and ask for confirmation.
+The selected host and chart range persist in the current browser tab.
+
+- Enable the relevant sensors and include them in Recorder for history.
+  Rates are estimates from consecutive counter readings. Counter resets and
+  gaps over 15 minutes are excluded. An asterisk marks incomplete traffic data.
+- Traffic follows the Home Assistant time zone. Network counters include
+  traffic that may be outside the scope of billable egress.
+- When disk utilization is missing, the panel displays provisioned boot volume
+  capacity if OCI permits reading boot attachments and volumes. Capacity is
+  cached for six hours. Failed lookups retry after 15 minutes.
+
+### Cost monitoring
+
+Home Assistant administrators can open **Cost monitoring** to query OCI using
+the configured credentials. Costs cover the tenancy. The resource inventory
+covers the configured compartment. Match charges to current instances by OCID.
+Shared costs and unmatched resources appear under **Unassigned**.
+
+- OCI Cost Analysis requires permission to read usage reports in the tenancy.
+  Budget and alert access are separate. A budget is optional.
+- Cost periods use UTC. Charges can take up to 48 hours to appear. A dash
+  indicates missing records. Estimates and service limits do not establish
+  the final invoice or free-tier eligibility.
+- The first visit starts background checks. Aggregates persist in Home
+  Assistant storage per entry for up to 12 hours or until UTC midnight.
+  Partial failures shorten the retry interval to one hour. Manual checks
+  have a 60-second cooldown. Removing the entry deletes its billing cache.
+- During throttling or temporary failures, affected sections may show a
+  timestamped same-day snapshot. Access errors do not reuse those sections.
+
+See [OCI Cost Analysis](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costanalysisoverview.htm)
+for permissions and reporting periods.
+
 ## 🔌 Integrations & Protocols
 
 | Integration | Protocol | Description |

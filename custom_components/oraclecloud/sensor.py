@@ -216,6 +216,16 @@ class OCISensor(CoordinatorEntity[OCIUpdateCoordinator], SensorEntity):
             return {}
         instance = instance_data["instance"]
         return {
+            "oci_key": self.entity_description.key,
+            "oci_lifecycle": instance.lifecycle_state,
+            "oci_ocpus": getattr(getattr(instance, "shape_config", None), "ocpus", None),
+            "oci_memory": getattr(getattr(instance, "shape_config", None), "memory_in_gbs", None),
+            "oci_os": " ".join(
+                str(instance_data[key]) for key in ("os_name", "os_version")
+                if instance_data.get(key)
+            ),
+            "oci_boot_size_gb": instance_data.get("boot_size_gb"),
+            "oci_load": instance_data.get("load_average"),
             ATTR_REGION: self.coordinator.config["region"],
             ATTR_AVAILABILITY_DOMAIN: instance.availability_domain,
             ATTR_SHAPE: instance.shape,
@@ -286,6 +296,13 @@ class OCIAccountSensor(CoordinatorEntity[OCIUpdateCoordinator], SensorEntity):
         if not account_data:
             return {}
 
+        if self.entity_description.key.startswith(("used_arm_", "limit_arm_")):
+            return {"oci_key": self.entity_description.key}
+        if self.entity_description.key in ("budget_actual", "budget_forecast"):
+            return {
+                "oci_key": self.entity_description.key,
+                "budget_amount": account_data.get("budget", {}).get("amount"),
+            }
         if self.entity_description.key == "announcements_count":
             return {"announcements": account_data.get("announcement_details", [])}
 
