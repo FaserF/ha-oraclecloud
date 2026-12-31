@@ -137,10 +137,18 @@ async def test_coordinator_update(
     mock_bucket = MagicMock()
     mock_bucket.name = "my-bucket"
     mock_objectstorage.return_value.list_buckets.return_value.data = [mock_bucket]
-    mock_bucket_details = MagicMock()
-    mock_bucket_details.approximate_size = 1024
-    mock_bucket_details.approximate_count = 5
-    mock_objectstorage.return_value.get_bucket.return_value.data = mock_bucket_details
+
+    # OCI only populates the approximate values when they are requested via `fields`
+    def _get_bucket(
+        _namespace: str, _name: str, fields: list[str] | None = None
+    ) -> MagicMock:
+        requested = fields or []
+        details = MagicMock()
+        details.approximate_size = 1024 if "approximateSize" in requested else None
+        details.approximate_count = 5 if "approximateCount" in requested else None
+        return MagicMock(data=details)
+
+    mock_objectstorage.return_value.get_bucket.side_effect = _get_bucket
 
     # Fetch data
     data = await coordinator._async_update_data()
@@ -174,6 +182,7 @@ async def test_coordinator_update(
     assert len(data["account"]["buckets"]) == 1
     assert data["account"]["buckets"][0]["name"] == "my-bucket"
     assert data["account"]["buckets"][0]["size"] == 1024
+    assert data["account"]["buckets"][0]["count"] == 5
 
 
 @patch("custom_components.oraclecloud.coordinator.oci.core.ComputeClient")
