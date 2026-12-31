@@ -400,7 +400,9 @@ class OCIUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 for bucket in buckets:
                     try:
                         b_details = self.object_storage_client.get_bucket(
-                            namespace, bucket.name
+                            namespace,
+                            bucket.name,
+                            fields=["approximateCount", "approximateSize"],
                         ).data
                         res.append(
                             {
